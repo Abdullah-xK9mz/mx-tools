@@ -1,0 +1,5 @@
+/* shared tool-page layout: result card, inputs (mono shell, not in games) */
+.mx-ov:not([data-cat="games"]) textarea.lx-res{resize:none;background:transparent;border:1.5px solid currentColor;border-color:rgba(127,127,127,.5);border-radius:18px;padding:16px 18px;font-size:22px;font-weight:700;line-height:1.7;min-height:64px;overflow:hidden;box-shadow:inset 0 0 0 4px rgba(127,127,127,.06)}
+.mx-ov:not([data-cat="games"]) .lx-lab{font-size:12px;opacity:.65;font-weight:700;letter-spacing:.2px}
+.mx-ov:not([data-cat="games"]) input.mx-in.lx-num{font-size:18px;font-weight:600;text-align:right;direction:ltr;min-height:48px}
+.mx-ov:not([data-cat="games"]) .lx-copy{align-self:flex-start}
