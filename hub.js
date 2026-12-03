@@ -39,4 +39,29 @@
     });
   }
   render();
+
+  /* ---- tools hub (mono, adapted: calculator-style cards, categories, recents) ---- */
+  (function () {
+    var st2 = document.createElement('style');
+    st2.textContent = '.th-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:720px){.th-grid{grid-template-columns:repeat(4,1fr)}}.th-t{display:flex;flex-direction:column;gap:10px;align-items:flex-start;text-align:right;border:1px solid var(--line,#d4d4d8);background:transparent;color:inherit;border-radius:16px;padding:14px;font:inherit;cursor:pointer;min-height:104px;transition:transform .15s,background .15s}.th-t:active{transform:scale(.97)}.th-t:hover{background:rgba(127,127,127,.08)}.th-t span.ic{width:38px;height:38px;border-radius:12px;background:rgba(127,127,127,.14);display:flex;align-items:center;justify-content:center}.th-t svg{width:20px;height:20px}.th-t b{font-size:14px}.th-t small{opacity:.6;font-size:11px}';
+    document.head.appendChild(st2);
+    var s2 = document.createElement('section'); s2.className = 'wrap sec'; s2.id = 'toolshub';
+    s2.innerHTML = '<div class="sec-h"><h2>أدوات</h2><p>اختار نوع الشغل</p></div><div class="gh-chips" id="thChips"></div><div class="th-grid" id="thGrid"></div>';
+    sec.parentNode.insertBefore(s2, sec);
+    var TM = [['rec', 'آخر ما فتحت', null], ['calc', 'حاسبات', 'money math'], ['time', 'وقت وتواريخ', 'time'], ['text', 'نصوص', 'text'], ['study', 'مذاكرة', 'study'], ['health', 'صحة', 'health'], ['sec', 'أمان وتشفير', 'sec'], ['dev', 'مبرمجين', 'dev']];
+    var cur2 = 'calc', ch = document.getElementById('thChips'), gr = document.getElementById('thGrid');
+    var catN = {}; C.cats.forEach(function (c) { catN[c[0]] = c[2]; });
+    function rec() { try { return JSON.parse(localStorage.getItem('mx.recent') || '[]').filter(function (i) { return BY[i]; }).slice(0, 8); } catch (e) { return []; } }
+    function render2() {
+      ch.innerHTML = '';
+      var tabs = TM.filter(function (m) { return m[0] !== 'rec' || rec().length; });
+      if (!tabs.some(function (m) { return m[0] === cur2; })) cur2 = tabs[0][0];
+      tabs.forEach(function (m) { var b = document.createElement('button'); b.className = 'gh-chip' + (m[0] === cur2 ? ' on' : ''); b.textContent = m[1]; b.onclick = function () { cur2 = m[0]; render2(); }; ch.appendChild(b); });
+      var m = tabs.filter(function (x) { return x[0] === cur2; })[0], ids;
+      if (m[0] === 'rec') ids = rec(); else { var cs = m[2].split(' '); ids = C.tools.filter(function (t) { return cs.indexOf(t[1]) > -1; }).map(function (t) { return t[0]; }).slice(0, 16); }
+      gr.innerHTML = '';
+      ids.forEach(function (id) { var t = BY[id], b = document.createElement('button'); b.className = 'th-t'; b.innerHTML = '<span class="ic">' + (window.MXI ? MXI(MXI.forTool(id, t[3]) || MXI.cat(t[1]), 20) : '') + '</span><b>' + t[3] + '</b><small>' + (catN[t[1]] || '') + '</small>'; b.onclick = function () { window.__openTool(id); }; gr.appendChild(b); });
+    }
+    render2();
+  })();
 })();
