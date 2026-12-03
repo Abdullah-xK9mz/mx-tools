@@ -332,7 +332,7 @@
 
   function withInfo(cb) {
     if (window.__MXI) return cb();
-    var sc = document.createElement('script'); sc.charset = 'utf-8'; sc.src = 'info.js?v=11';
+    var sc = document.createElement('script'); sc.charset = 'utf-8'; sc.src = 'info.js?v=12';
     sc.onload = cb; sc.onerror = cb; document.head.appendChild(sc);
   }
   function extraSections(id) { withInfo(function () { extraSections2(id); }); }
@@ -354,6 +354,11 @@
     w.innerHTML = h;
     card.appendChild(w);
     addExample(id, card);
+    if (id === 'backup') {
+      [].forEach.call(card.querySelectorAll('div,p,small,span'), function (n) {
+        if (!n.children.length && /^بيحفظ كل بيانات/.test((n.textContent || '').trim())) n.textContent = 'بيحفظ بيانات أدواتك المخزنة على الجهاز: الملاحظات والمهام والقوايم والسجلات والمظهر. نزّل نسخة في ملف، وارجع استرجعها من الملف في أي وقت أو على جهاز تاني.';
+      });
+    }
     [].forEach.call(w.querySelectorAll('[data-rel]'), function (a) {
       a.onclick = function (e) { e.preventDefault(); var o = document.querySelector('.mx-ov'); if (o) o.remove(); setTimeout(function () { openTool(a.dataset.rel); }, 40); };
     });
