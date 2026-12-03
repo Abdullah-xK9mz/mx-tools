@@ -170,3 +170,31 @@ body.sheet-open{overflow:hidden}
   transform:translateY(-1px);box-shadow:0 6px 16px -8px color-mix(in srgb,var(--c,#e11d48) 60%,transparent);
 }
 .mx-ov[data-cat="games"] .mx-card-b .mx-lbl{font-size:13px}
+
+/* ---------- games: more life ---------- */
+.mx-ov[data-cat="games"] .mx-card-b > div[style*="grid"]{
+  background:
+    linear-gradient(180deg,color-mix(in srgb,var(--c,#e11d48) 8%,var(--popover)),color-mix(in srgb,var(--c2,#8b5cf6) 6%,var(--popover)));
+  border:1px solid color-mix(in srgb,var(--c,#e11d48) 16%,var(--border));
+  border-radius:22px;padding:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 40px -28px color-mix(in srgb,var(--c,#e11d48) 70%,transparent);
+}
+[data-theme="dark"] .mx-ov[data-cat="games"] .mx-card-b > div[style*="grid"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 24px 60px -30px #000}
+.mx-ov[data-cat="games"] .mx-card-b > div[style*="grid"] > *{border-radius:16px}
+.mx-ov[data-cat="games"] .mx-card-b div[style*="grid"] button.mx-b:active{transform:scale(.96)}
+.mx-ov[data-cat="games"] .mx-card-b .mx-lbl{
+  display:inline-block;align-self:center;background:color-mix(in srgb,var(--c,#e11d48) 8%,transparent);
+  border:1px solid color-mix(in srgb,var(--c,#e11d48) 14%,transparent);border-radius:999px;padding:6px 14px;
+  font-size:12.5px;color:inherit;opacity:1;
+}
+.mx-ov[data-cat="games"] .mx-card-b .mx-b{font-weight:700}
+.mx-ov[data-tool="g2048"] .mx-card-b div[style*="height:60px"]{filter:hue-rotate(186deg) saturate(.9);font-weight:800}
+.mx-ov[data-tool="xo"]{--c:#6366f1;--c2:#22d3ee}
+.mx-ov[data-tool="g2048"]{--c:#8b5cf6;--c2:#6366f1}
+.mx-ov[data-tool="wordle"]{--c:#10b981;--c2:#14b8a6}
+.mx-ov[data-tool="snakeg"]{--c:#22c55e;--c2:#84cc16}
+.mx-ov[data-tool="mines"]{--c:#f43f5e;--c2:#fb7185}
+.mx-ov[data-tool="c4"]{--c:#f59e0b;--c2:#ef4444}
+.mx-ov[data-tool="hangman"]{--c:#0ea5e9;--c2:#6366f1}
+.mx-ov[data-tool="simon"]{--c:#d946ef;--c2:#8b5cf6}
+.mx-ov[data-tool="piano"]{--c:#a855f7;--c2:#ec4899}
+.mx-ov[data-tool="rps"]{--c:#06b6d4;--c2:#3b82f6}

@@ -315,59 +315,6 @@
     });
   }
 
-  /* ---------- auth (Supabase + Google) ---------- */
-  var AUTH = window.MX_AUTH || null;
-  var sb = null;
-  function note(txt) {
-    var n = $('#authNote'); $('#authNoteTxt').textContent = txt; n.hidden = false;
-  }
-  $('#authNoteX').onclick = function () { $('#authNote').hidden = true; };
-  $('#authNote').onclick = function (e) { if (e.target.id === 'authNote') $('#authNote').hidden = true; };
-
-  function loadSupabase(cb) {
-    if (!AUTH || !AUTH.url) return cb(null);
-    if (window.supabase) return cb(window.supabase.createClient(AUTH.url, AUTH.key));
-    var s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
-    s.onload = function () { cb(window.supabase.createClient(AUTH.url, AUTH.key)); };
-    s.onerror = function () { cb(null); };
-    document.head.appendChild(s);
-  }
-
-  function paintAuth(user) {
-    var b = $('#btnAuth'), tx = $('#authTxt');
-    if (user) {
-      b.classList.add('on');
-      var nm = (user.user_metadata && (user.user_metadata.full_name || user.user_metadata.name)) || (user.email || '').split('@')[0];
-      tx.textContent = nm.split(' ')[0];
-      b.title = user.email || '';
-    } else { b.classList.remove('on'); tx.textContent = 'تسجيل الدخول'; b.title = ''; }
-  }
-
-  $('#btnAuth').onclick = function () {
-    if (!AUTH || !AUTH.url) { note('تسجيل الدخول بجوجل لسه بيجهز. كل الأدوات شغالة من غير حساب.'); return; }
-    loadSupabase(function (client) {
-      if (!client) { note('مش قادر أوصل لخدمة التسجيل دلوقتي. جرّب تاني بعد شوية.'); return; }
-      sb = client;
-      if (sb.auth.getUser) {
-        sb.auth.getUser().then(function (r) {
-          if (r && r.data && r.data.user) { signOut(); } else { signIn(); }
-        });
-      } else signIn();
-    });
-  };
-  function signIn() {
-    sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
-  }
-  function signOut() { sb.auth.signOut().then(function () { paintAuth(null); }); }
-
-  if (AUTH && AUTH.url) {
-    loadSupabase(function (client) {
-      if (!client) return; sb = client;
-      client.auth.getSession().then(function (r) { paintAuth(r && r.data && r.data.session ? r.data.session.user : null); });
-      client.auth.onAuthStateChange(function (_e, s) { paintAuth(s ? s.user : null); });
-    });
-  }
-
   /* ---------- wiring ---------- */
   var qi = $('#q');
   var tmr;
