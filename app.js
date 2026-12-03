@@ -306,7 +306,7 @@
   };
   function extraSections(id) {
     var t = BYID[id]; if (!t) return;
-    var card = document.querySelector('.mx-ov .mx-card'); if (!card || card.querySelector('.xs-wrap')) return;
+    var card = document.querySelector('.mx-ov .mx-card-b') || document.querySelector('.mx-ov .mx-card'); if (!card || card.querySelector('.xs-wrap')) return;
     var I = INTRO[t.cat] || INTRO.text;
     var w = el('div', 'xs-wrap');
     var h = '<section class="xs xs-intro"><h3>عن الأداة</h3><p><b>' + t.name + '</b> · ' + (CATNAME[t.cat] || '') + '. ' + I[0] + '</p></section>';
