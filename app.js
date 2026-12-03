@@ -198,7 +198,7 @@
 
   function injectSkin() {
     if (SKIN_READY) return;
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'skin.css?v=3';
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'skin.css?v=4';
     document.head.appendChild(l); SKIN_READY = true;
   }
 
@@ -277,7 +277,7 @@
     loading = true;
     injectSkin();
     var s = document.createElement('script');
-    s.charset = 'utf-8'; s.src = 'tools.js?v=3';
+    s.charset = 'utf-8'; s.src = 'tools.js?v=4';
     s.onload = function () {
       setTimeout(function () {
         try { patch(window.__mx); } catch (e) { console.warn(e); }
