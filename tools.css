@@ -1,0 +1,71 @@
+/* مِكس — tool pages: families get their own shape */
+.mx-card-b{font-size:15px;line-height:1.65}
+.mx-card-b .mx-lbl{font-size:12.5px;font-weight:700;letter-spacing:.01em;color:#8b8b94}
+
+/* calculators: the result is the hero */
+.mx-card-b textarea[readonly]{
+  min-height:112px;font-size:17px;font-weight:600;line-height:1.7;letter-spacing:0;
+  border:1px solid color-mix(in srgb,var(--c,#0a0a0b) 22%,var(--border));
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c,#0a0a0b) 7%,var(--popover)),color-mix(in srgb,var(--c,#0a0a0b) 3%,var(--popover)));
+  border-radius:18px;padding:16px 18px;
+}
+.mx-card-b input[type=number]{font-variant-numeric:tabular-nums;font-weight:600;font-size:17px}
+.mx-card-b .mx-row .mx-b.pri{flex:1;min-width:140px}
+
+/* text tools: monospace, roomy */
+.mx-ov[data-cat="text"] .mx-card-b textarea,
+.mx-ov[data-cat="sec"] .mx-card-b textarea,
+.mx-ov[data-cat="dev"] .mx-card-b textarea{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.65;min-height:120px;
+  direction:ltr;text-align:left;
+}
+.mx-ov[data-cat="text"] .mx-card-b input:not([type=color]),
+.mx-ov[data-cat="sec"] .mx-card-b input:not([type=color]){direction:ltr;text-align:left}
+
+/* timers: giant digits */
+.mx-ov[data-cat="time"] .mx-card-b div[style*="font-size:44px"],
+.mx-ov[data-cat="time"] .mx-card-b div[style*="font-size: 44px"]{
+  font-size:64px!important;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;
+  padding:18px 0;border-radius:22px;background:color-mix(in srgb,var(--c,#4f46e5) 6%,var(--popover));
+  border:1px solid color-mix(in srgb,var(--c,#4f46e5) 16%,var(--border));margin:6px 0;
+}
+.mx-ov[data-cat="time"] .mx-card-b .mx-row{justify-content:center;gap:10px}
+
+/* money: numbers stand out */
+.mx-ov[data-cat="money"] .mx-card-b input{font-variant-numeric:tabular-nums}
+.mx-ov[data-cat="money"] .mx-card-b textarea[readonly]{font-size:18px}
+
+/* study + lists: cards for rows */
+.mx-ov[data-cat="study"] .mx-card-b .mx-row{background:color-mix(in srgb,var(--c,#0284c7) 4%,var(--popover));border:1px solid var(--border);border-radius:14px;padding:10px 12px}
+
+/* health: soft accent blocks */
+.mx-ov[data-cat="health"] .mx-card-b textarea[readonly]{font-size:16.5px}
+
+/* security + dev: code feel */
+.mx-ov[data-cat="sec"] .mx-card-b .mx-in,
+.mx-ov[data-cat="dev"] .mx-card-b .mx-in{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+
+/* every tool: a clear primary action bar */
+.mx-card-b > .mx-row:last-child{
+  position:sticky;bottom:0;background:linear-gradient(0deg,var(--bg) 60%,transparent);
+  padding:12px 0 4px;margin-top:4px;
+}
+@media (max-width:640px){
+  .mx-card-b > .mx-row:last-child{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  .mx-card-b textarea[readonly]{min-height:96px;font-size:16px}
+}
+
+/* empty states */
+.mx-card-b .mx-lbl:only-child,
+.mx-card-b p.mx-lbl{text-align:center;padding:26px 10px;color:#8b8b94}
+
+/* tables (grades, expenses, results) */
+.mx-card-b table{border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.mx-card-b thead th{background:color-mix(in srgb,var(--c,#0a0a0b) 5%,var(--popover))}
+.mx-card-b tbody tr:nth-child(even){background:color-mix(in srgb,var(--foreground,#0a0a0b) 3%,transparent)}
+
+/* inputs on wide screens: two columns for short fields */
+@media (min-width:700px){
+  .mx-card-b{gap:16px}
+  .mx-card-b > label.mx-lbl{max-width:100%}
+}

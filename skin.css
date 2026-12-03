@@ -198,3 +198,59 @@ body.sheet-open{overflow:hidden}
 .mx-ov[data-tool="simon"]{--c:#d946ef!important}
 .mx-ov[data-tool="piano"]{--c:#a855f7!important}
 .mx-ov[data-tool="rps"]{--c:#06b6d4!important}
+
+
+/* ---------- tools are full pages, not sheets ---------- */
+.mx-ov{
+  inset:0;padding:0;display:block;overflow-y:auto;overflow-x:hidden;
+  background:var(--bg);backdrop-filter:none;animation:mxPageIn .22s ease;
+}
+[data-theme="dark"] .mx-ov{background:var(--bg)}
+@keyframes mxPageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mx-card{
+  width:100%;max-width:none;min-height:100dvh;max-height:none;border:0;border-radius:0;
+  box-shadow:none;background:var(--bg);animation:none;overflow:visible;
+}
+.mx-card:before{height:4px;background:linear-gradient(90deg,var(--c,#0a0a0b),var(--c2,var(--c,#0a0a0b)))}
+.mx-card-h{
+  position:sticky;top:0;z-index:6;padding:14px 18px;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px) saturate(1.2);
+  border-bottom:1px solid var(--line);
+}
+.mx-card-b{
+  max-width:860px;margin:0 auto;padding:26px 20px 72px;gap:16px;font-size:15px;overflow:visible;
+}
+.mx-card-b>*{width:100%}
+@media (max-width:640px){
+  .mx-card{min-height:100dvh;border-radius:0;max-height:none;padding-bottom:0}
+  .mx-card-h{padding:12px 14px}
+  .mx-card-b{padding:18px 16px 80px;gap:14px}
+}
+
+/* ---------- games: big arena ---------- */
+.mx-ov[data-cat="games"]{
+  background:
+    radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--c,#e11d48) 16%,transparent),transparent 70%),
+    radial-gradient(90% 60% at 100% 110%,color-mix(in srgb,var(--c2,#8b5cf6) 12%,transparent),transparent 70%),
+    var(--bg);
+}
+.mx-ov[data-cat="games"] .mx-card-h{background:color-mix(in srgb,var(--bg) 80%,transparent)}
+.mx-ov[data-cat="games"] .mx-card-b{max-width:760px;padding-top:34px;gap:18px}
+.mx-ov[data-cat="games"] .mx-card-b > div[style*="grid"]{
+  padding:18px;border-radius:26px;gap:10px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c,#e11d48) 10%,var(--surface)),color-mix(in srgb,var(--c2,#8b5cf6) 8%,var(--surface)));
+  border:1px solid color-mix(in srgb,var(--c,#e11d48) 20%,var(--border));
+  box-shadow:0 30px 70px -40px color-mix(in srgb,var(--c,#e11d48) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.4);
+}
+[data-theme="dark"] .mx-ov[data-cat="games"] .mx-card-b > div[style*="grid"]{box-shadow:0 30px 70px -30px #000,inset 0 1px 0 rgba(255,255,255,.06)}
+.mx-ov[data-cat="games"] .mx-card-b div[style*="grid"] > *{
+  border-radius:16px;
+  box-shadow:0 1px 0 rgba(255,255,255,.5),0 8px 18px -12px color-mix(in srgb,var(--c,#e11d48) 70%,transparent);
+}
+[data-theme="dark"] .mx-ov[data-cat="games"] .mx-card-b div[style*="grid"] > *{box-shadow:0 8px 18px -12px #000}
+.mx-ov[data-cat="games"] .mx-card-b .mx-b{min-height:44px;font-size:14.5px}
+.mx-ov[data-cat="games"] .mx-card-b .mx-lbl{
+  align-self:center;background:color-mix(in srgb,var(--c,#e11d48) 10%,transparent);
+  border:1px solid color-mix(in srgb,var(--c,#e11d48) 18%,transparent);border-radius:999px;
+  padding:8px 18px;font-size:13.5px;font-weight:600;
+}

@@ -1,0 +1,34 @@
+/* مِكس — motion: entrance, press, focus, theme switch */
+@keyframes mxRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes mxFadeIn{from{opacity:0}to{opacity:1}}
+.hero h1,.hero .lede,.hero .searchwrap,.stats{animation:mxRise .5s cubic-bezier(.2,.8,.2,1) both}
+.hero .lede{animation-delay:.06s}.hero .searchwrap{animation-delay:.12s}.stats{animation-delay:.18s}
+.cat,.feat,.tool{animation:mxFadeIn .35s ease both}
+.cat:nth-child(1),.tool:nth-child(1){animation-delay:.02s}
+.cat:nth-child(2),.tool:nth-child(2){animation-delay:.04s}
+.cat:nth-child(3),.tool:nth-child(3){animation-delay:.06s}
+.cat:nth-child(4),.tool:nth-child(4){animation-delay:.08s}
+.cat:nth-child(5),.tool:nth-child(5){animation-delay:.1s}
+.cat:nth-child(6),.tool:nth-child(6){animation-delay:.12s}
+
+.tool,.cat,.feat{will-change:transform}
+.tool:active,.feat:active,.cat:active{transform:scale(.985)}
+.tool-badge,.feat-badge{transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+.tool:hover .tool-badge,.feat:hover .feat-badge{transform:scale(1.06) rotate(-2deg)}
+.cat:hover .cat-ico{transform:scale(1.06)}
+.cat-ico{transition:transform .18s ease}
+
+:where(button,a,input,select,textarea):focus-visible{outline:2px solid color-mix(in srgb,var(--c,#0a0a0b) 60%,transparent);outline-offset:2px}
+
+html{transition:background .2s ease}
+body,.top,.cat,.feat,.tool,.search,.stat{transition:background-color .22s ease,border-color .22s ease,color .22s ease}
+
+.mx-card-b > *{animation:mxFadeIn .28s ease both}
+.mx-card-b > *:nth-child(2){animation-delay:.04s}
+.mx-card-b > *:nth-child(3){animation-delay:.07s}
+.mx-card-b > *:nth-child(4){animation-delay:.1s}
+
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.001ms!important;animation-delay:0ms!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+}

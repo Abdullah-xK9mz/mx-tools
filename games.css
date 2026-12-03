@@ -1,0 +1,69 @@
+/* مِكس — games: board, tiles, feedback, per-game character */
+.mx-ov[data-cat="games"] .mx-card-b{max-width:780px}
+.mx-ov[data-cat="games"] .mx-card-h .sk-title b{font-size:17px}
+.mx-ov[data-cat="games"] .mx-card-b > div[style*="grid"]{justify-self:center;margin:6px 0 4px}
+.mx-ov[data-cat="games"] .mx-card-b div[style*="grid"] > *{transition:transform .12s ease,box-shadow .18s ease,background .18s ease}
+.mx-ov[data-cat="games"] .mx-card-b div[style*="grid"] > button:hover{transform:translateY(-2px)}
+.mx-ov[data-cat="games"] .mx-card-b div[style*="grid"] > button:active{transform:scale(.94)}
+.mx-ov[data-cat="games"] .mx-card-b .mx-b{letter-spacing:.01em}
+.mx-ov[data-cat="games"] .mx-card-b .mx-b.pri{box-shadow:0 10px 26px -12px color-mix(in srgb,var(--c,#e11d48) 80%,transparent)}
+
+/* XO: big board, strong marks */
+.mx-ov[data-tool="xo"] .mx-card-b div[style*="grid"]{padding:22px;border-radius:30px}
+.mx-ov[data-tool="xo"] .mx-card-b div[style*="grid"] > button{
+  height:84px!important;font-size:40px!important;font-weight:900;
+  background:linear-gradient(180deg,var(--popover),color-mix(in srgb,var(--c,#6366f1) 6%,var(--popover)));
+}
+@media (max-width:520px){.mx-ov[data-tool="xo"] .mx-card-b div[style*="grid"] > button{height:70px!important;font-size:34px!important}}
+
+/* 2048 */
+.mx-ov[data-tool="g2048"] .mx-card-b div[style*="grid"]{padding:16px;border-radius:26px}
+.mx-ov[data-tool="g2048"] .mx-card-b div[style*="grid"] > div{font-size:22px;letter-spacing:-.02em}
+.mx-ov[data-tool="g2048"] .mx-card-b .mx-b{min-width:60px;font-size:18px}
+
+/* wordle */
+.mx-ov[data-tool="wordle"] .mx-card-b div[style*="grid"]{gap:8px;padding:16px}
+.mx-ov[data-tool="wordle"] .mx-card-b div[style*="grid"] > *{min-width:44px;min-height:44px;display:grid;place-items:center;font-weight:800;font-size:18px;border-radius:12px}
+.mx-ov[data-tool="wordle"] .mx-card-b input{text-align:center;letter-spacing:.25em;font-weight:700;font-size:20px;text-transform:uppercase}
+
+/* hangman / anagram: letter pads */
+.mx-ov[data-tool="hangman"] .mx-card-b .mx-b,
+.mx-ov[data-tool="anagram"] .mx-card-b .mx-b{min-width:46px;height:46px;font-size:18px;font-weight:800;border-radius:14px}
+
+/* mines + c4 + slide + simon: chunky cells */
+.mx-ov[data-tool="mines"] .mx-card-b div[style*="grid"] > *,
+.mx-ov[data-tool="c4"] .mx-card-b div[style*="grid"] > *,
+.mx-ov[data-tool="slide"] .mx-card-b div[style*="grid"] > *,
+.mx-ov[data-tool="simon"] .mx-card-b div[style*="grid"] > *{border-radius:18px;font-size:20px;font-weight:800}
+.mx-ov[data-tool="c4"] .mx-card-b div[style*="grid"] > *{aspect-ratio:1}
+
+/* memory + flashcards: card feel */
+.mx-ov[data-tool="memgame"] .mx-card-b div[style*="grid"] > *{font-size:26px;border-radius:18px;box-shadow:0 10px 24px -16px color-mix(in srgb,var(--c,#e11d48) 80%,transparent)}
+
+/* piano: keys */
+.mx-ov[data-tool="piano"] .mx-card-b .mx-b{min-height:96px;font-size:20px;border-radius:14px;background:linear-gradient(180deg,#fff,#e9e9ee);color:#111}
+[data-theme="dark"] .mx-ov[data-tool="piano"] .mx-card-b .mx-b{background:linear-gradient(180deg,#f4f4f6,#d6d6dd);color:#0a0a0b}
+
+/* quiz / mathsprint / reaction / stroop: focus states */
+.mx-ov[data-tool="quiz"] .mx-card-b,
+.mx-ov[data-tool="mathsprint"] .mx-card-b,
+.mx-ov[data-tool="reaction"] .mx-card-b{text-align:center}
+.mx-ov[data-tool="reaction"] .mx-card-b .mx-b{min-height:160px;font-size:22px;border-radius:24px}
+
+/* score / teams / dice: number display */
+.mx-ov[data-tool="score"] .mx-card-b,
+.mx-ov[data-tool="dice"] .mx-card-b,
+.mx-ov[data-tool="decide"] .mx-card-b{text-align:center}
+.mx-ov[data-tool="score"] .mx-card-b div[style*="font-size"]{font-weight:800}
+
+/* game status + action row */
+.mx-ov[data-cat="games"] .mx-card-b .mx-row{justify-content:center;gap:10px}
+.mx-ov[data-cat="games"] .mx-card-b > .mx-b:last-child{
+  align-self:center;background:var(--c,#e11d48);color:#fff;border:0;padding:12px 26px;border-radius:999px;
+  box-shadow:0 14px 30px -14px color-mix(in srgb,var(--c,#e11d48) 90%,transparent);
+}
+[data-theme="dark"] .mx-ov[data-cat="games"] .mx-card-b > .mx-b:last-child{color:#0a0a0b}
+
+/* win / lose flourish */
+@keyframes mxPop{0%{transform:scale(.86);opacity:.4}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.mx-ov[data-cat="games"] .mx-card-b .mx-lbl{animation:mxPop .3s ease}

@@ -198,8 +198,10 @@
 
   function injectSkin() {
     if (SKIN_READY) return;
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'skin.css?v=4';
-    document.head.appendChild(l); SKIN_READY = true;
+    ['skin.css?v=5', 'tools.css?v=5', 'games.css?v=5', 'motion.css?v=5'].forEach(function (h) {
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l);
+    });
+    SKIN_READY = true;
   }
 
   function patch(MX) {
@@ -239,9 +241,10 @@
     star.innerHTML = MXI('star', 17);
     star.setAttribute('aria-label', 'مفضلة');
     star.onclick = function () { toggleFav(id); star.classList.toggle('on', isFav(id)); };
-    var x = el('button', 'sk-x', '✕');
-    x.setAttribute('aria-label', 'إغلاق');
-    x.onclick = function () { m.close(); };
+    var x = el('button', 'sk-x');
+    x.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+    x.setAttribute('aria-label', 'رجوع');
+    x.onclick = function () { if (history.state && history.state.mx) history.back(); else m.close(); };
     acts.append(star, x);
     hd.append(badge, tw, acts);
     m.card.classList.add('sk-card');
@@ -295,7 +298,8 @@
     curTool = id; openFlag = true;
     var rec = (store('mx.recent') || []).filter(function (x) { return x !== id; });
     rec.unshift(id); store('mx.recent', rec.slice(0, 12));
-    history.replaceState(null, '', '#' + encodeURIComponent(id));
+    if (!(history.state && history.state.mx)) history.pushState({ mx: id }, '', '#' + encodeURIComponent(id));
+    else history.replaceState({ mx: id }, '', '#' + encodeURIComponent(id));
     document.title = t.name + ' · مِكس';
     var ld = el('div', 'mx-loading'); ld.innerHTML = '<span class="sp"></span>'; document.body.appendChild(ld);
     ensureTools(function () {
@@ -308,7 +312,7 @@
       if (ov) {
         document.body.classList.add('sheet-open');
         new MutationObserver(function (_, o) {
-          if (!document.body.contains(ov)) { o.disconnect(); document.body.classList.remove('sheet-open'); history.replaceState(null, '', location.pathname); document.title = 'مِكس — كل الأدوات في مكان واحد'; renderQuick(); }
+          if (!document.body.contains(ov)) { o.disconnect(); document.body.classList.remove('sheet-open'); if (!(history.state && history.state.mx)) history.replaceState(null, '', location.pathname); document.title = 'مِكس — كل الأدوات في مكان واحد'; renderQuick(); }
         }).observe(document.body, { childList: true });
       }
       renderQuick();
@@ -339,10 +343,13 @@
     } catch (e) {}
     alert('اتمسحت.');
   };
+  window.addEventListener('popstate', function () {
+    if (!location.hash) { var x = document.querySelector('.sk-x'); if (x) x.click(); }
+  });
   window.addEventListener('scroll', function () { $('#top').classList.toggle('stuck', window.scrollY > 8); }, { passive: true });
 
   window.__openTool = openTool;
-  window.__closeTool = function () { var x = document.querySelector('.sk-x') || document.querySelector('.mx-x'); if (x) x.click(); };
+  window.__closeTool = function () { var ov = document.querySelector('.mx-ov'); if (ov) ov.remove(); };
 
   /* ---------- boot ---------- */
   $('#heroCount').textContent = TOOLS.length + ' أداة';
