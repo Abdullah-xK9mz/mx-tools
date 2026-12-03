@@ -162,3 +162,7 @@
 @keyframes xsIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(max-width:640px){.xs-wrap{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.xs{animation:none}}
+.xs{background:var(--surface,#fff)!important;color:var(--ink,#111)!important;border-color:var(--line,rgba(0,0,0,.1))!important}
+.xs p,.xs li{color:var(--ink2,inherit);opacity:1}
+.xs-chips a{background:transparent;color:var(--ink,#111)}
+.xs h3{opacity:1}

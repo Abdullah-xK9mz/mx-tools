@@ -198,7 +198,7 @@
 
   function injectSkin() {
     if (SKIN_READY) return;
-    ['skin.css?v=6', 'colors.css?v=6', 'tools.css?v=6', 'games.css?v=6', 'motion.css?v=6'].forEach(function (h) {
+    ['skin.css?v=6', 'colors.css?v=6', 'tools.css?v=8', 'games.css?v=6', 'motion.css?v=6'].forEach(function (h) {
       var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l);
     });
     SKIN_READY = true;
