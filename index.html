@@ -1,101 +1,127 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d0c0a">
-<title>أدوات مكس | Tools</title>
-<meta name="description" content="أكتر من 200 أداة عربي: حاسبات، مذاكرة، نصوص، تشفير، ألعاب. بدون تسجيل.">
-<style>
-:root{--bg:#0d0c0a;--card:#1a1814;--popover:#1a1814;--popover-foreground:#f1e9d6;--border:#3a3426;--primary:#d4a84b;--primary-foreground:#111;--secondary:#2a261d;--secondary-foreground:#f1e9d6;--muted:#26231b;--input:#4a4230;--gold:#d4a84b}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:#f1e9d6;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif}
-header{position:sticky;top:0;z-index:5;background:linear-gradient(#0d0c0a,#0d0c0aee);padding:14px 14px 8px;border-bottom:1px solid var(--border)}
-h1{margin:0 0 8px;font-size:20px;color:var(--gold)}
-h1 small{font-size:12px;color:#a89c7d;font-weight:400;margin-inline-start:8px}
-#q{width:100%;background:var(--muted);color:inherit;border:1px solid var(--input);border-radius:14px;padding:11px 14px;font-size:16px;font-family:inherit;outline:none}
-#q:focus{border-color:var(--gold)}
-#chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
-#chips::-webkit-scrollbar{display:none}
-.chip{flex:none;background:var(--secondary);color:inherit;border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap}
-.chip.on{background:var(--gold);color:#111;border-color:transparent;font-weight:600}
-main{padding:6px 14px 40px;max-width:980px;margin:auto}
-section h2{font-size:14px;color:var(--gold);margin:20px 0 8px;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.t{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:11px 10px;color:inherit;font-family:inherit;font-size:13px;text-align:start;cursor:pointer;min-height:54px}
-.t:hover,.t:focus-visible{border-color:var(--gold);outline:none}
-.t i{font-style:normal;font-size:20px;flex:none}
-.t span{line-height:1.35}
-#none{display:none;text-align:center;color:#a89c7d;padding:40px 0}
-footer{text-align:center;color:#7d7358;font-size:12px;padding:0 0 30px}
-.mx-dock{display:none!important}
-#ld{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:2147483000;color:var(--gold)}
-</style>
+<meta name="theme-color" content="#ffffff">
+<title>مِكس — كل الأدوات في مكان واحد</title>
+<meta name="description" content="218 أداة عربي: حاسبات، وقت، مذاكرة، نصوص، تشفير، ألعاب. بدون تسجيل، وسريعة، وبياناتك على جهازك.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0a0a'/%3E%3Cpath d='M16 46V18l16 14 16-14v28' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css?v=3">
 </head>
 <body>
-<header>
-<h1>أدوات مكس <small>218 أداة، بدون تسجيل</small></h1>
-<input id="q" type="search" placeholder="دوّر على أداة... (مثال: قسط، مورس، ثعبان)" autocomplete="off" enterkeyhint="search">
-<div id="chips"></div>
-</header>
-<main id="m"></main>
-<div id="none">مفيش أداة بالاسم ده</div>
-<footer>كل البيانات بتتحفظ على جهازك بس</footer>
-<div id="ld">...</div>
-<script>
-var D={"cats": [["time", "⏱", "وقت وتواريخ ومؤقتات"], ["money", "💰", "حاسبات ومال"], ["math", "🔢", "أرقام ورياضيات وتحويلات"], ["health", "💪", "صحة ولياقة وحياة"], ["study", "📚", "مذاكرة وإنتاجية"], ["text", "📝", "نصوص وكتابة"], ["sec", "🔐", "تشفير وأمان"], ["dev", "💻", "مبرمجين وألوان وصور"], ["games", "🎮", "ألعاب وتسلية"]], "tools": [["styles", "text", "🔤", "أنماط الكتابة"], ["notes", "study", "📝", "ملاحظاتي"], ["todo", "study", "✅", "قائمة المهام"], ["rem", "time", "⏰", "تذكيرات"], ["timer", "time", "⏱", "مؤقت وساعة إيقاف وبومودورو"], ["backup", "study", "💾", "نسخة احتياطية واسترجاع الإعدادات"], ["texttools", "text", "🧰", "أدوات النص (أرقام، تشكيل، ترتيب، روابط)"], ["fun", "games", "🎲", "قرعة: عملة، نرد، رقم، اختيار، فرق"], ["dates", "time", "📅", "التاريخ والوقت والهجري وعدّاد الأيام"], ["prayer", "time", "🕌", "مواعيد الصلاة"], ["qcard", "text", "🖼️", "كارت اقتباس كصورة"], ["units", "math", "📐", "محوّل الوحدات (طول، وزن، حرارة، فدان…)"], ["clock", "time", "🌍", "ساعة العالم وتحويل الوقت"], ["passgen", "sec", "🔑", "مولّد كلمات سر قوية"], ["photo", "dev", "📷", "محرر صور: فلاتر، تدوير، تصغير، ميم"], ["events", "time", "🎂", "عدّاد الأحداث (أعياد ميلاد، امتحانات)"], ["bill", "money", "🧾", "قسّم الحساب"], ["currency", "money", "💱", "محوّل العملات (أسعار مباشرة)"], ["b64", "sec", "🔐", "تشفير وفك Base64 والروابط"], ["json", "dev", "🧾", "تنسيق والتحقق من JSON"], ["color", "dev", "🎨", "محوّل ألوان HEX وRGB وHSL"], ["uuid", "sec", "🆔", "مولّد UUID وأرقام عشوائية"], ["age", "time", "🎂", "حاسبة العمر والأيام لعيد الميلاد"], ["datediff", "time", "📆", "الفرق بين تاريخين وإضافة أيام"], ["bmi", "health", "⚖️", "حاسبة كتلة الجسم BMI"], ["percent", "money", "％", "حاسبة النسبة المئوية والخصم"], ["morse", "sec", "📡", "كود مورس: تشفير وفك"], ["caesar", "sec", "🗝️", "شفرة قيصر بإزاحة"], ["roman", "math", "Ⅷ", "تحويل أرقام رومانية وعربية"], ["digits", "math", "٣", "تحويل الأرقام بين ١٢٣ و123"], ["bin", "math", "💾", "تحويل بين ثنائي وعشري وست عشري"], ["ts", "time", "⏱️", "محوّل Unix timestamp لتاريخ"], ["slug", "text", "🔗", "تحويل النص لرابط نظيف"], ["lorem", "text", "📄", "مولّد نص تجريبي عربي وإنجليزي"], ["hash", "sec", "#️⃣", "بصمة SHA-256 للنص"], ["draw", "dev", "✏️", "لوحة رسم: ارسم ونزّل أو ابعت"], ["regex", "dev", "🔍", "اختبار التعبيرات النمطية Regex"], ["wc", "study", "🔢", "عدّاد الكلمات والحروف ووقت القراءة"], ["loan", "money", "🏦", "حاسبة القسط الشهري للقرض"], ["avg", "math", "📊", "مجموع ومتوسط ووسيط لأرقام"], ["gcd", "math", "➗", "القاسم المشترك الأكبر والمضاعف المشترك الأصغر"], ["prime", "math", "🧮", "فحص العدد الأولي وتحليله لعوامل"], ["speed", "health", "🚗", "حاسبة السرعة والمسافة والوقت"], ["gpa", "study", "🎓", "حاسبة المعدل من درجات وساعات"], ["fuel", "health", "⛽", "تكلفة البنزين لرحلة"], ["dedupe", "text", "🧹", "ترتيب السطور وحذف المكرر"], ["num2w", "math", "🔤", "تحويل الرقم لكلام بالعربي والإنجليزي"], ["zakat", "money", "🕌", "حاسبة زكاة المال 2.5%"], ["vat", "money", "🧾", "حاسبة ضريبة القيمة المضافة"], ["compound", "money", "📈", "حاسبة الفايدة المركبة والادخار"], ["tashkeel", "text", "ـَ", "حذف التشكيل والتطويل من النص العربي"], ["layout", "text", "⌨️", "تصليح الكلام المكتوب بلغة كيبورد غلط"], ["teams", "games", "👥", "تقسيم الأسماء لفرق عشوائي"], ["hhmm", "time", "🕐", "جمع مدد زمنية ساعات ودقايق"], ["datasize", "math", "💽", "تحويل MB وGB وKB"], ["html", "sec", "🏷️", "تحويل رموز HTML وفكها"], ["txtbin", "sec", "🧬", "تحويل النص لثنائي أو Hex والعكس"], ["pwstr", "sec", "🛡️", "فحص قوة كلمة السر"], ["shuffle", "text", "🔀", "خلط ترتيب الكلمات أو الحروف"], ["findrep", "text", "🔁", "بحث واستبدال في النص"], ["listmk", "text", "📝", "تحويل السطور لقائمة نقط أو أرقام"], ["aspect", "math", "🖼️", "حاسبة أبعاد الصورة والنسبة"], ["cook", "health", "🍳", "تحويل كوب وملعقة لجرامات"], ["secret", "text", "🕵️", "إخفاء رسالة سرية داخل نص عادي"], ["acro", "text", "🔠", "عمل اختصار من أول حرف في الكلمات"], ["palin", "text", "🪞", "فحص الكلمة المتناظرة وعكس النص"], ["repeat", "text", "🔂", "تكرار نص عدد مرات"], ["ascii", "text", "🔡", "كود Unicode لكل حرف"], ["margin", "money", "🏷️", "حاسبة الربح وهامش الربح"], ["pchange", "money", "📉", "نسبة الزيادة أو النقص بين رقمين"], ["disc2", "money", "🛍️", "حاسبة خصمين متتاليين"], ["unitprice", "money", "⚖️", "مقارنة سعر الوحدة بين منتجين"], ["salary", "money", "💼", "تحويل المرتب بين شهري وسنوي وبالساعة"], ["sleep", "time", "😴", "أوقات النوم والصحيان بدورات 90 دقيقة"], ["water", "health", "💧", "حاسبة المياه اللي تشربها يوميًا"], ["bmr", "health", "🔥", "السعرات اليومية BMR وTDEE"], ["idealw", "health", "🏋️", "الوزن المثالي التقريبي بالطول"], ["tzconv", "time", "🌍", "تحويل ساعة من مدينة لمدينة"], ["hijri", "time", "🌙", "تحويل التاريخ الميلادي لهجري"], ["dow", "time", "📅", "اليوم ورقم الأسبوع وسنة كبيسة"], ["bizdays", "time", "🏢", "إضافة أيام عمل (بدون الجمعة والسبت)"], ["thousands", "money", "💲", "فواصل الآلاف وصيغة علمية وتقريب"], ["fraction", "math", "½", "تحويل العشري لكسر مبسّط"], ["quad", "math", "📐", "حل معادلة من الدرجة الثانية"], ["pyth", "math", "📏", "حساب الوتر أو ضلع من فيثاغورث"], ["shapes", "math", "⭕", "مساحة ومحيط دائرة ومستطيل ومثلث"], ["ratio", "math", "🔗", "حل التناسب أ:ب = ج:؟"], ["rand", "math", "🎰", "أرقام عشوائية في مدى بدون تكرار"], ["clean", "text", "🧽", "حذف المسافات والأسطر الزايدة"], ["extract", "text", "🧲", "استخراج الروابط والإيميلات والأرقام"], ["occur", "text", "🔎", "أكتر الكلمات تكرارًا في نص"], ["prefix", "text", "➕", "إضافة كلام قبل وبعد كل سطر"], ["csvmd", "text", "📋", "تحويل CSV لجدول Markdown"], ["urlp", "text", "🌐", "تفكيك الرابط ومعاملاته"], ["contrast", "dev", "◐", "فحص تباين لونين WCAG"], ["shades", "dev", "🌈", "توليد درجات فاتحة وغامقة من لون"], ["gradient", "dev", "🎞️", "كود تدرج لوني CSS"], ["pace", "health", "🏃", "سرعة الجري والوقت للمسافة"], ["untilclock", "time", "⏳", "الوقت المتبقي لحد ساعة معينة"], ["clip", "text", "📋", "سجل النسخ: آخر 20 نص نسختهم"], ["typetest", "games", "⌨️", "اختبار سرعة الكتابة"], ["expenses", "money", "💸", "مصاريفي: سجّل وشوف الإجمالي بالفئات"], ["habits", "health", "🔥", "متابعة العادات اليومية والسلسلة"], ["lists", "study", "🛒", "قوايم متعددة (مشتريات، سفر...) وإرسالها كنص"], ["counters", "study", "🔢", "عدّادات: اضغط + و- لأي حاجة"], ["xo", "games", "✕", "لعبة XO ضد الكمبيوتر"], ["rps", "games", "✂️", "حجرة ورقة مقص"], ["memgame", "games", "🃏", "لعبة الذاكرة (كروت إيموجي)"], ["guess", "games", "🔢", "خمّن الرقم من 1 لـ 100"], ["reaction", "games", "⚡", "اختبار سرعة رد الفعل"], ["quiz", "games", "🧮", "كويز حساب سريع"], ["flashcards", "study", "🎴", "فلاش كاردز للمذاكرة"], ["mood", "health", "😊", "مزاجي اليومي"], ["goals", "study", "🎯", "أهدافي بشرائط تقدم"], ["reading", "study", "📚", "سجل قراءتي (كتب وصفحات)"], ["homework", "study", "📓", "واجباتي بمواعيد التسليم"], ["g2048", "games", "🔢", "لعبة 2048"], ["snakeg", "games", "🐍", "لعبة الثعبان"], ["gym", "health", "🏋", "سجل الجيم (تمارين وأوزان)"], ["calories", "health", "🍎", "عدّاد سعرات اليوم"], ["savings", "money", "🐷", "حصالتي: ادخار بهدف"], ["wishlist", "money", "🎁", "قايمة أمنياتي بالأسعار"], ["debts", "money", "🤝", "فلوس ليا وعليّا"], ["grades", "study", "📊", "سجل الدرجات والمتوسط"], ["timetable", "study", "🗓", "جدول أسبوعي (حصص/مذاكرة)"], ["chessclock", "time", "⏲", "ساعة شطرنج للعب الوش لوش"], ["score", "games", "🏆", "عدّاد نقاط للماتشات"], ["truthdare", "games", "🎭", "حقيقة ولا تحدي (نضيف)"], ["wyr", "games", "🤔", "تفضل إيه؟ أسئلة للجروبات"], ["trivia", "games", "❓", "أسئلة معلومات عامة"], ["hangman", "games", "🔤", "لعبة الجلاد (كلمات عربي)"], ["piano", "games", "🎹", "بيانو صغير (٨ نغمات)"], ["noise", "games", "🌧", "صوت تركيز (ضوضاء بيضا/وردية/بنية)"], ["readlater", "study", "🔖", "اقرأ بعدين (حفظ لينكات)"], ["challenge", "games", "⚡", "تحدي النهارده"], ["ttlie", "games", "🤥", "حقتين وكدبة"], ["nickname", "text", "✨", "زخرفة اسمك بالرموز"], ["ship", "games", "💞", "نسبة الصداقة (للضحك)"], ["horoscope", "games", "🔮", "حظك النهارده (للتسلية)"], ["riddles", "games", "🧩", "ألغاز وجاوب"], ["speedread", "study", "⚡", "قارئ سريع كلمة كلمة"], ["nummem", "games", "🧠", "ذاكرة الأرقام"], ["simon", "games", "🟥", "سايمون: كرر تسلسل الألوان"], ["personality", "games", "🧬", "اختبار شخصية سريع (للضحك)"], ["device", "dev", "📲", "معلومات الجهاز والبطارية"], ["subs", "money", "📺", "تتبع الاشتراكات والتجديدات"], ["vocab", "study", "🇬🇧", "تدريب كلمات إنجليزي"], ["studyplan", "study", "📚", "خطة مذاكرة حتى الامتحان"], ["linkclean", "text", "🧼", "منظف اللينكات من التتبع"], ["phonetools", "text", "📞", "تحويل أرقام ولينك محادثة"], ["diff", "text", "🔍", "قارن نصين وشوف الفرق"], ["wordle", "games", "🟩", "ووردل عربي (خمّن الكلمة)"], ["anagram", "games", "🔀", "رتب الحروف المخلوطة"], ["flags", "games", "🏳", "خمّن علم الدولة"], ["swatch", "time", "⏱", "ساعة إيقاف مع لفات"], ["encdec", "sec", "🔄", "تشفير وفك Base64 وURL"], ["textfx", "text", "✨", "تأثيرات وعدّ النصوص"], ["convert", "math", "📐", "محول الوحدات"], ["dice", "games", "🎲", "نرد وعملة وأرقام عشوائية"], ["agecalc", "time", "📅", "حاسبة العمر والتواريخ"], ["tipcalc", "money", "💵", "حاسبة الإكرامية وتقسيم الحساب"], ["colorlab", "dev", "🎨", "معمل الألوان والتباين"], ["uuidx", "sec", "🆔", "مولد معرفات UUID"], ["morsex", "sec", "📡", "شفرة مورس نص وصوت"], ["passgenx", "sec", "🔐", "مولد كلمات سر قوية"], ["hashx", "sec", "#️⃣", "بصمة SHA-256 للنصوص"], ["mines", "games", "💣", "كانسة الألغام"], ["c4", "games", "🔴", "أربعة تكسب للاعبين"], ["slide", "games", "🧩", "الأحجية المنزلقة 8 أرقام"], ["mathsprint", "games", "🧮", "سباق الحساب ٦٠ ثانية"], ["stroop", "games", "🎨", "اختبار ستروب للتركيز"], ["pomo", "time", "🍅", "مؤقت بومودورو للمذاكرة"], ["decide", "games", "🎡", "عجلة القرار للحيرانين"], ["teamrnd", "games", "⚽", "تقسيم الأصحاب لفرق عشوائية"], ["typetestx", "games", "⌨", "اختبار سرعة الكتابة"], ["loancalc", "money", "🏦", "حاسبة أقساط القروض"], ["pct", "money", "％", "حاسبة النسب المئوية"], ["readtime", "study", "📖", "حاسبة وقت القراءة"], ["quote", "games", "🌅", "حكمة اليوم"], ["zakatc", "money", "🕌", "حاسبة الزكاة"], ["fuelc", "health", "⛽", "حاسبة استهلاك البنزين"], ["sleepcalc", "time", "😴", "حاسبة مواعيد النوم"], ["bmic", "health", "⚖️", "حاسبة كتلة الجسم BMI"], ["idealwc", "health", "🎯", "حاسبة الوزن المثالي"], ["waterc", "health", "💧", "حاسبة شرب المية اليومية"], ["pacec", "health", "🏃", "حاسبة سرعة الجري"], ["fancy", "text", "🅱", "زخرفة النص الإنجليزي"], ["kaolib", "text", "(◕‿◕)", "كاوموجي ياباني للرسائل"], ["numconv", "math", "١٢٣", "محول الأرقام عربي وإنجليزي وروماني"], ["emojistats", "text", "📊", "إحصائيات الإيموجي في النص"], ["repeatx", "text", "🔁", "مكرر النصوص"], ["passmeter", "sec", "🔐", "مقياس قوة الباسورد"], ["textcase", "text", "🔠", "محول حالة الحروف"], ["urlenc", "sec", "🔗", "ترميز وفك ترميز الروابط"], ["base64x", "sec", "🧬", "تشفير وفك Base64"], ["htmlenc", "sec", "🏷", "ترميز رموز HTML"], ["jsonfmt", "dev", "🧾", "منسق ومدقق JSON"], ["diffx", "text", "🔍", "مقارنة نصين سطر بسطر"], ["loremx", "text", "📄", "مولد نص عشوائي"], ["randpick", "games", "🎲", "اختيار عشوائي من قائمة"], ["stopwatch", "time", "⏱", "ساعة إيقاف"], ["countdown", "time", "⏳", "مؤقت عد تنازلي"], ["dataconv", "math", "💾", "تحويل وحدات البيانات"], ["slugify", "text", "🔗", "تحويل النص لرابط slug"], ["numbase", "math", "🔢", "تحويل عشري وثنائي وهكس"], ["rgbhex", "dev", "🎨", "محول ألوان HEX و RGB"], ["epochx", "time", "⏱", "محول التايم ستامب"], ["aspectcalc", "math", "📐", "حاسبة نسبة أبعاد الصورة"], ["loansim", "money", "💰", "حاسبة القسط الشهري"], ["gcdlcm", "math", "➗", "القاسم والمضاعف المشترك"], ["primechk", "math", "🔍", "فاحص الأرقام الأولية"], ["romannum", "math", "🏛", "محول الأرقام الرومانية"], ["lettercount", "text", "📊", "إحصائيات تكرار الحروف"], ["textrev", "text", "🔄", "عكس النص"], ["palinchk", "text", "🔁", "فاحص الباليندروم"], ["vowelcnt", "text", "🧮", "عداد حروف العلة والكلمات"], ["listshuffle", "text", "🎲", "خلط عناصر قائمة"], ["listsort", "text", "🔃", "ترتيب وتنضيف القوائم"]]};
-var m=document.getElementById('m'),q=document.getElementById('q'),chips=document.getElementById('chips'),cur='all',loaded=0;
-function norm(s){return (s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')}
-function mk(){
- chips.innerHTML='';
- [['all','','الكل']].concat(D.cats).forEach(function(c){var b=document.createElement('button');b.className='chip'+(cur===c[0]?' on':'');b.textContent=(c[1]?c[1]+' ':'')+c[2];b.onclick=function(){cur=c[0];mk();draw()};chips.appendChild(b)});
-}
-function draw(){
- var k=norm(q.value.trim()),n=0;m.innerHTML='';
- D.cats.forEach(function(c){
-  if(cur!=='all'&&cur!==c[0])return;
-  var ts=D.tools.filter(function(t){return t[1]===c[0]&&(!k||norm(t[3]).indexOf(k)>-1||t[0].indexOf(k)>-1)});
-  if(!ts.length)return;n+=ts.length;
-  var s=document.createElement('section'),h=document.createElement('h2');h.textContent=c[1]+' '+c[2]+' ('+ts.length+')';s.appendChild(h);
-  var g=document.createElement('div');g.className='grid';
-  ts.forEach(function(t){var b=document.createElement('button');b.className='t';b.innerHTML='<i></i><span></span>';b.firstChild.textContent=t[2];b.lastChild.textContent=t[3];b.onclick=function(){openTool(t[0])};g.appendChild(b)});
-  s.appendChild(g);m.appendChild(s);
- });
- document.getElementById('none').style.display=n?'none':'block';
-}
-function shim(M){
- M.insert=function(txt){try{navigator.clipboard.writeText(txt)}catch(e){}M.toast('اتنسخ ✓');return true};
- M.sendFile=function(f){M.download(f,f.name||'file');return true};
- M.composer=function(){return null};
-}
-function openTool(id){
- var go=function(){var M=window.__mx;if(!loaded){shim(M);loaded=1}
-  var t=M.tools.filter(function(x){return x.id===id})[0];
-  if(t){location.hash=id;t.run();var ov=document.querySelector('.mx-ov');if(ov){new MutationObserver(function(_,o){if(!document.body.contains(ov)){o.disconnect();history.replaceState(null,'',location.pathname)}}).observe(document.body,{childList:true})}}
-  document.getElementById('ld').style.display='none'};
- if(window.__mx&&window.__mx.tools&&window.__mx.tools.length){go();return}
- document.getElementById('ld').style.display='flex';
- var s=document.createElement('script');s.charset='utf-8';s.src='tools.js?v=1';s.onload=function(){setTimeout(go,50)};s.onerror=function(){document.getElementById('ld').textContent='مشكلة في التحميل، جرب تاني'};document.head.appendChild(s);
-}
 
-function fixLabels(root){
- var bs=root.querySelectorAll?root.querySelectorAll('button'):[];
- [].forEach.call(bs,function(b){
-  var s=b.textContent.trim();if(!s||b.dataset.fx)return;
-  var card=b.closest('.mx-card');if(!card)return;
-  if(/في الرسالة|في الشات|للرسالة/.test(s)){
-   var has=[].some.call(card.querySelectorAll('button'),function(o){return o!==b&&/^(📋\s*)?انسخ$/.test(o.textContent.trim())});
-   if(has){b.style.display='none';b.dataset.fx=1;return}
-   b.textContent=s.replace(/حط\S*\s*(النتيجة\s*)?في الرسالة/,'انسخ $1').replace(/أدخل في الشات/,'انسخ');
-  } else if(/ابعت|وابعت|اخلط وابعت|أدخل/.test(s)){
-   b.textContent=s.replace(/ابعتها كصورة/,'نزّلها كصورة').replace(/ابعت(ها|ه)?\s*(في الشات)?/,function(m,x){return 'انسخ'+(x||'')}).replace(/نظف وانسخ/,'نظف وانسخ').replace(/وابعت/,'وانسخ');
-  }
-  b.dataset.fx=1;
- });
-}
-new MutationObserver(function(ms){ms.forEach(function(r){[].forEach.call(r.addedNodes,function(n){if(n.nodeType===1&&(n.classList.contains('mx-ov')||n.querySelector&&n.querySelector('.mx-card')))fixLabels(n)})})}).observe(document.body,{childList:true,subtree:true});
-q.oninput=draw;mk();draw();
-if(location.hash.length>1)openTool(decodeURIComponent(location.hash.slice(1)));
-</script>
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#" aria-label="مِكس">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="26" height="26"><path d="M14 48V16l18 16 18-16v32" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-txt">مِكس<em>أدوات</em></span>
+    </a>
+
+    <nav class="nav" aria-label="التنقل">
+      <button class="nav-b on" data-jump="cats">الأقسام</button>
+      <button class="nav-b" data-jump="all">كل الأدوات</button>
+      <button class="nav-b" id="navFav">المفضلة</button>
+    </nav>
+
+    <div class="top-act">
+      <button class="icon-b" id="btnSearch" aria-label="بحث">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-b" id="btnTheme" aria-label="تبديل الوضع">
+        <svg class="i-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" stroke-linecap="round"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="btn-auth" id="btnAuth">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.1a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.5-5 3.5-8.6Z"/><path fill="#34A853" d="M12 24c3.1 0 5.7-1 7.5-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H1.9v3A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.7 14.8a7.2 7.2 0 0 1 0-4.6v-3H1.9a12 12 0 0 0 0 10.6l3.8-3Z"/><path fill="#EA4335" d="M12 4.8c1.6 0 3.1.6 4.2 1.6l3.2-3.2A11.5 11.5 0 0 0 12 0 12 12 0 0 0 1.9 6.2l3.8 3C6.6 6.7 9.1 4.8 12 4.8Z"/></svg>
+        <span id="authTxt">تسجيل الدخول</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="eyebrow"><span class="dot"></span> <span id="heroCount">218 أداة</span> · 9 أقسام · بدون تسجيل</p>
+    <h1>كل أداة تحتاجها.<br><span class="thin">في مكان واحد.</span></h1>
+    <p class="lede">حاسبات، وقت، مذاكرة، نصوص، تشفير وألعاب. عربي بالكامل، سريعة، وبياناتك محفوظة على جهازك.</p>
+
+    <div class="searchwrap">
+      <div class="search" id="searchBox">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="دوّر على أداة… قسط، ثعبان، ووردل" autocomplete="off" enterkeyhint="search" aria-label="بحث في الأدوات">
+        <kbd class="kbd">⌘K</kbd>
+      </div>
+      <div class="quick" id="quick"></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="stTools">218</b><span>أداة</span></div>
+      <div class="stat"><b>9</b><span>أقسام</span></div>
+      <div class="stat"><b>0</b><span>تسجيل مطلوب</span></div>
+      <div class="stat"><b>100%</b><span>عربي</span></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="cats">
+    <div class="sec-h">
+      <h2>الأقسام</h2>
+      <p>اختار قسم وابدأ</p>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+  </section>
+
+  <section class="wrap sec" id="feat">
+    <div class="sec-h">
+      <h2>الأكثر استخدامًا</h2>
+      <p>أدوات بتفتحها كل يوم</p>
+    </div>
+    <div class="feat-grid" id="featGrid"></div>
+  </section>
+
+  <section class="wrap sec" id="all">
+    <div class="sec-h">
+      <h2 id="allTitle">كل الأدوات</h2>
+      <p id="allSub">218 أداة</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="tool-grid" id="toolGrid"></div>
+    <p class="empty" id="empty" hidden>مفيش أداة بالاسم ده. جرّب كلمة تانية.</p>
+  </section>
+
+  <section class="wrap band">
+    <div class="band-in">
+      <div>
+        <h3>بياناتك على جهازك</h3>
+        <p>كل أداة بتحفظ شغلك في المتصفح بس. مفيش رفع، مفيش تتبع، ومفيش حساب لازم تعمله.</p>
+      </div>
+      <button class="btn-ghost" id="btnClear">مسح بيانات الأدوات</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-b">
+      <span class="brand-mark small" aria-hidden="true"><svg viewBox="0 0 64 64" width="20" height="20"><path d="M14 48V16l18 16 18-16v32" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>مِكس · <span id="footCount">218</span> أداة عربي</span>
+    </div>
+    <div class="foot-l"><a href="#cats">الأقسام</a><a href="#all">كل الأدوات</a></div>
+  </div>
+</footer>
+
+<div class="authnote" id="authNote" hidden>
+  <div class="authnote-in">
+    <b>تسجيل الدخول بجوجل</b>
+    <p id="authNoteTxt">لسه بيجهز. كل الأدوات شغالة من غير تسجيل.</p>
+    <button class="btn-ghost" id="authNoteX">تمام</button>
+  </div>
+</div>
+
+<script src="catalog.js?v=3"></script>
+<script src="icons.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
