@@ -19,3 +19,4 @@
 /* non-game boards and panels: neutral surfaces */
 .mx-ov:not([data-cat="games"]) .mx-card-b *{--c:var(--ink)}
 .mx-ov:not([data-cat="games"]) .mx-card-b pre,.mx-ov:not([data-cat="games"]) .mx-card-b .mx-out,.mx-ov:not([data-cat="games"]) .mx-card-b textarea[readonly]{background:var(--surface2)!important;border-color:var(--line)!important}
+:root,[data-theme="dark"]{--ok:var(--ink,#18181b)}

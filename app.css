@@ -6,7 +6,7 @@
   --shadow-lg:0 2px 4px rgba(9,9,11,.06), 0 30px 60px -24px rgba(9,9,11,.35);
   --r:20px; --r-sm:14px; --max:1180px;
   --c:#0a0a0b; --c-soft:#f4f4f5;
-  --ok:#16a34a;
+  --ok:var(--ink);
 }
 [data-theme="dark"]{
   --bg:#08080a; --bg2:#0b0b0e; --surface:#111114; --surface2:#17171c;
