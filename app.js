@@ -43,6 +43,7 @@
   function artURI(svg) { return 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")'; }
 
   function catArt(cat, col) {
+    if (/^(gboard|g2d|g3d|party)$/.test(cat)) cat = 'games';
     var g = '';
     if (cat === 'time') {
       g = '<circle cx="250" cy="30" r="62" fill="none" stroke="' + col + '" stroke-opacity=".28" stroke-width="2"/><circle cx="250" cy="30" r="46" fill="none" stroke="' + col + '" stroke-opacity=".18" stroke-width="10" stroke-dasharray="8 14"/><path d="M250 30 L250 2 M250 30 L268 40" stroke="' + col + '" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/>';
@@ -106,6 +107,7 @@
     var g = $('#catGrid'); g.innerHTML = '';
     CATS.forEach(function (c) {
       var key = c[0], n = TOOLS.filter(function (t) { return t[1] === key; }).length;
+      if (!n) return;
       var sample = TOOLS.filter(function (t) { return t[1] === key; }).slice(0, 3).map(function (t) { return t[3]; }).join(' · ');
       var b = el('button', 'cat');
       b.style.setProperty('--c', colOf(key));
@@ -222,7 +224,7 @@
   function decorate(m, title) {
     var id = curTool, t = BYID[id] || { cat: 'text', icon: '✦', name: title };
     var c = colOf(t.cat);
-    m.ov.dataset.cat = t.cat;
+    m.ov.dataset.cat = /^(gboard|g2d|g3d|party)$/.test(t.cat) ? 'games' : t.cat;
     m.ov.dataset.tool = id || '';
     m.ov.style.setProperty('--c', c);
     m.ov.style.setProperty('--c2', (META[t.cat] || META.text).g);
@@ -302,6 +304,8 @@
     text: ['أدوات النصوص: الصق، عدّل، وانسخ النتيجة.', ['الصق النص كله مرة واحدة.', 'استخدم زر النسخ بدل التحديد باليد.', 'جرّب أكتر من نمط وقارن.']],
     sec: ['أدوات التشفير والأمان بتشتغل بالكامل جوه المتصفح.', ['متستخدمش كلمة سر حقيقية في أدوات الاختبار.', 'الهاش والتشفير هنا للتعلّم والتحقق السريع.', 'كل حاجة بتتمسح لما تقفل الصفحة.']],
     dev: ['أدوات للمبرمجين: نسّق، حوّل، واختبر بسرعة.', ['الصق الكود أو JSON كما هو.', 'الأخطاء بتظهر برسالة واضحة.', 'استخدم النسخ بعد التنسيق.']],
+    gboard: ['ألعاب لوحية كلاسيكية.', ['لو علقت ابدأ من جديد.']],
+    party: ['أسئلة وألعاب خفيفة للتسلية.', ['لو علقت ابدأ من جديد.']],
     games: ['ألعاب خفيفة تلعبها لوحدك أو مع صحابك.', ['لو علقت ابدأ من جديد.', 'العب على وضع الأفقي لو الشاشة صغيرة.', 'رقمك القياسي بيتحفظ على جهازك.']]
   };
 
