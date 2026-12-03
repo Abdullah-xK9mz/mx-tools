@@ -1,0 +1,21 @@
+/* مِكس — strict black / white / gray shell. Colour lives only inside a game's own board. */
+.mx-ov,.mx-ov:not([data-cat="games"]){--c2:#71717a}
+.mx-ov:not([data-cat="games"]){--c:#52525b!important;--c2:#71717a!important}
+.mx-card-h,.xs-wrap,.xs-exwrap,.xs,.xs-chips{--c:var(--ink,#18181b)!important;--c2:var(--ink,#18181b)!important}
+.mx-ov[data-cat="games"]{background:var(--bg)!important}
+.mx-ov[data-cat="games"] .mx-card-b{background:none!important}
+.mx-ov .mx-card::before,.mx-card:before{height:2px!important;background:var(--line,#e4e4e7)!important}
+.star.on,.sk-star.on,.mx-fav.on{color:var(--ink)!important}
+.sk-badge,.sk-badge .tb-ic,.tool-badge,.tool-badge .tb-ic,.cat-ico,.feat-badge{color:var(--ink)!important}
+.tool-art svg,.cat-art svg,.feat-art svg,.tool-art,.cat-art,.feat-art{filter:grayscale(1)}
+.tool:hover,.cat:hover,.feat:hover{border-color:var(--ink)!important}
+.tool .tool-badge,.feat-badge{background:var(--surface2,#f4f4f5)!important;border-color:var(--line,#e4e4e7)!important}
+.xs::before{background:var(--ink)!important;opacity:.85}
+.xs h3{color:var(--ink)!important}
+.xs-chips a:hover,.xs-chips a:active{background:var(--ink)!important;color:var(--bg,#fff)!important}
+.xs-chips a:hover svg{color:var(--bg,#fff)!important}
+.xs-ex{border-color:var(--ink)!important;color:var(--ink)!important}
+.xs-ex:hover{background:var(--ink)!important;color:var(--bg,#fff)!important}
+/* non-game boards and panels: neutral surfaces */
+.mx-ov:not([data-cat="games"]) .mx-card-b *{--c:var(--ink)}
+.mx-ov:not([data-cat="games"]) .mx-card-b pre,.mx-ov:not([data-cat="games"]) .mx-card-b .mx-out,.mx-ov:not([data-cat="games"]) .mx-card-b textarea[readonly]{background:var(--surface2)!important;border-color:var(--line)!important}

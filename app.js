@@ -4,15 +4,15 @@
   var TOOLS = C.tools, CATS = C.cats;
 
   var META = {
-    time:  { c: '#4f46e5', g: '#6366f1' },
-    money: { c: '#059669', g: '#10b981' },
-    math:  { c: '#7c3aed', g: '#8b5cf6' },
-    health:{ c: '#e11d48', g: '#f43f5e' },
-    study: { c: '#0284c7', g: '#0ea5e9' },
-    text:  { c: '#ea580c', g: '#f97316' },
-    sec:   { c: '#0d9488', g: '#14b8a6' },
-    dev:   { c: '#db2777', g: '#ec4899' },
-    games: { c: '#e11d48', g: '#8b5cf6' }
+    time: { c: '#71717a', g: '#71717a' },
+    money: { c: '#71717a', g: '#71717a' },
+    math: { c: '#71717a', g: '#71717a' },
+    health: { c: '#71717a', g: '#71717a' },
+    study: { c: '#71717a', g: '#71717a' },
+    text: { c: '#71717a', g: '#71717a' },
+    sec: { c: '#71717a', g: '#71717a' },
+    dev: { c: '#71717a', g: '#71717a' },
+    games: { c: '#71717a', g: '#71717a' }
   };
   var CATNAME = {}, CATICON = {};
   CATS.forEach(function (k) { CATNAME[k[0]] = k[2]; CATICON[k[0]] = k[1]; });
@@ -198,7 +198,7 @@
 
   function injectSkin() {
     if (SKIN_READY) return;
-    ['skin.css?v=6', 'colors.css?v=6', 'tools.css?v=11', 'games.css?v=6', 'motion.css?v=6'].forEach(function (h) {
+    ['skin.css?v=6', 'colors.css?v=13', 'tools.css?v=11', 'games.css?v=6', 'motion.css?v=6', 'mono.css?v=13'].forEach(function (h) {
       var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l);
     });
     SKIN_READY = true;
