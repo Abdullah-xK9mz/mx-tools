@@ -284,7 +284,7 @@
     var s = document.createElement('script');
     s.charset = 'utf-8'; s.src = 'tools.js?v=4';
     s.onload = function () {
-      var s2 = document.createElement('script'); s2.charset = 'utf-8'; s2.src = 'games2.js?v=1';
+      var s2 = document.createElement('script'); s2.charset = 'utf-8'; s2.src = 'games2.js?v=2';
       s2.onload = s2.onerror = function () {
       setTimeout(function () {
         try { patch(window.__mx); } catch (e) { console.warn(e); }

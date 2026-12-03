@@ -17,6 +17,7 @@
     fit(grid, card);
     if (id === 'c4') { grid.style.background = '#1e40af'; grid.style.padding = '8px'; grid.style.borderRadius = '16px'; grid.style.width = 'max-content'; grid.style.margin = '0 auto'; [].forEach.call(grid.children, function (b) { if (/42, ?42, ?53/.test(b.style.background)) b.style.background = '#0b1020'; }); }
     if (id === 'g2048') { grid.style.background = '#bbada0'; grid.style.padding = '6px'; grid.style.borderRadius = '12px'; grid.style.width = 'max-content'; grid.style.margin = '6px auto'; [].forEach.call(grid.children, function (c) { var v = +c.textContent; if (!v) { c.style.background = 'rgba(238,228,218,.35)'; c.textContent = ''; return; } var p = P[v] || ['#3c3a32', '#fff']; c.style.background = p[0]; c.style.color = p[1]; c.style.fontSize = v > 999 ? '16px' : '22px'; }); swipe(grid, card); }
+    if (id === 'xo') { grid.style.background = '#1f2937'; grid.style.padding = '8px'; grid.style.borderRadius = '16px'; grid.style.width = 'max-content'; grid.style.margin = '8px auto'; if (!grid.style.zoom) grid.style.zoom = '1.5'; [].forEach.call(grid.children, function (b) { var t = (b.textContent || '').trim(); b.style.background = t ? (/[Xx✕❌]/.test(t) ? '#2563eb' : '#e11d48') : '#374151'; b.style.color = '#fff'; b.style.borderColor = 'transparent'; b.style.fontWeight = '800'; }); }
     if (id === 'snakeg') { grid.style.background = '#14532d'; grid.style.padding = '4px'; grid.style.borderRadius = '12px'; grid.style.width = 'max-content'; grid.style.margin = '6px auto'; swipe(grid, card); }
   }
   setInterval(up, 200);

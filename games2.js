@@ -72,7 +72,7 @@
         if (!bricks.some(function (b) { return b.on; })) { a.score(a.st.score + 100); bricks.forEach(function (b) { b.on = 1; }); launched = 0; B.sp += 40; }
         if (B.y > 490) { lives--; a.info('❤ ' + lives); launched = 0; if (lives <= 0) a.over(); }
       },
-      draw: function (a) { var c = a.ctx; c.fillStyle = '#0b0b10'; c.fillRect(0, 0, 360, 480); bricks.forEach(function (b) { if (b.on) rr(c, b.x, b.y, b.w, b.h, 4, b.col); }); rr(c, P.x - P.w / 2, 466, P.w, 10, 5, '#fff'); c.fillStyle = '#fff'; c.beginPath(); c.arc(B.x, B.y, 6, 0, 7); c.fill(); if (!launched && !a.st.over) txt(c, 'اضغط للإطلاق', 180, 300, 18, '#aaa'); }
+      draw: function (a) { var c = a.ctx; a.cv.dataset.bx = B.x; a.cv.dataset.l = launched; c.fillStyle = '#0b0b10'; c.fillRect(0, 0, 360, 480); bricks.forEach(function (b) { if (b.on) rr(c, b.x, b.y, b.w, b.h, 4, b.col); }); rr(c, P.x - P.w / 2, 466, P.w, 10, 5, '#fff'); c.fillStyle = '#fff'; c.beginPath(); c.arc(B.x, B.y, 6, 0, 7); c.fill(); if (!launched && !a.st.over) txt(c, 'اضغط للإطلاق', 180, 300, 18, '#aaa'); }
     });
     function launch() { if (!launched) { launched = 1; B.vx = 120; B.vy = -Math.sqrt(B.sp * B.sp - 14400); } }
   }
@@ -116,7 +116,7 @@
         var y = VH - GROUND; c.fillStyle = '#DED895'; c.fillRect(0, y, W, GROUND); c.fillStyle = '#73BF2E'; c.fillRect(0, y, W, 16); c.fillStyle = '#5DA024'; for (x = gX - 24; x < W + 24; x += 24) { c.beginPath(); c.moveTo(x, y + 16); c.lineTo(x + 12, y + 16); c.lineTo(x + 20, y); c.lineTo(x + 8, y); c.fill(); } c.fillStyle = '#543847'; c.fillRect(0, y - 2, W, 3); c.fillStyle = '#CBC27A'; c.fillRect(0, y + 16, W, 4);
         c.save(); c.translate(bird.x, bird.y); c.rotate(bird.rot); c.fillStyle = '#F8D33A'; c.strokeStyle = '#543847'; c.lineWidth = 2.5; c.beginPath(); c.ellipse(0, 0, 19, 15, 0, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#FBE9A0'; c.beginPath(); c.ellipse(-2, 5, 12, 7, 0, 0, 7); c.fill();
         var wy = state === 'play' ? Math.sin(tm * 20) * 4 * (.4 + flapA) : Math.sin(tm * 8) * 3; c.fillStyle = '#FFF4C2'; c.beginPath(); c.ellipse(-9, wy, 9, 6, -.3, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.beginPath(); c.arc(8, -6, 6.5, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#111'; c.beginPath(); c.arc(10, -6, 2.6, 0, 7); c.fill(); c.fillStyle = '#F2672E'; c.beginPath(); c.moveTo(12, 1); c.lineTo(26, 3); c.lineTo(12, 9); c.closePath(); c.fill(); c.stroke(); c.restore();
-        a.score(score); var cx = W / 2;
+        a.score(score); var cx = W / 2; var np = pipes.filter(function (q) { return q.x + PIPE_W > bird.x - 20; })[0]; a.cv.dataset.s = state; a.cv.dataset.y = bird.y; a.cv.dataset.vy = bird.vy; a.cv.dataset.gy = np ? np.top + GAP / 2 : ''; a.cv.dataset.px = np ? np.x : '';
         if (state === 'play') otext(c, String(score), cx, 80, 52);
         if (state === 'ready') { otext(c, 'فلابي بيرد', cx, 150, 44, '#FDE047'); otext(c, 'المس للقفز', cx, VH * .58, 18); otext(c, 'الأفضل: ' + bestS, cx, VH * .58 + 34, 18); }
         if (state === 'over') {
