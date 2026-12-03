@@ -198,7 +198,7 @@
 
   function injectSkin() {
     if (SKIN_READY) return;
-    ['skin.css?v=6', 'colors.css?v=6', 'tools.css?v=8', 'games.css?v=6', 'motion.css?v=6'].forEach(function (h) {
+    ['skin.css?v=6', 'colors.css?v=6', 'tools.css?v=11', 'games.css?v=6', 'motion.css?v=6'].forEach(function (h) {
       var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l);
     });
     SKIN_READY = true;
@@ -304,14 +304,41 @@
     dev: ['أدوات للمبرمجين: نسّق، حوّل، واختبر بسرعة.', ['الصق الكود أو JSON كما هو.', 'الأخطاء بتظهر برسالة واضحة.', 'استخدم النسخ بعد التنسيق.']],
     games: ['ألعاب خفيفة تلعبها لوحدك أو مع صحابك.', ['لو علقت ابدأ من جديد.', 'العب على وضع الأفقي لو الشاشة صغيرة.', 'رقمك القياسي بيتحفظ على جهازك.']]
   };
+
+  var EX = {
+    loan: [250000, 18, 60], loancalc: [250000, 18, 60], bmi: [70, 175], bmic: [70, 175], percent: [200, 15], pct: [15, 200],
+    vat: [1000, 14], compound: [10000, 12, 5], margin: [80, 100], pchange: [50, 65], disc2: [1000, 20, 10], salary: [12000, 40],
+    fuel: [300, 8, 13], fuelc: [300, 8, 13], speed: [120, 60], water: [70, 30], waterc: [70, 30], pace: [10, 55], pacec: [10, 55],
+    avg: ['3 5 8 13 21'], gcd: ['48 180'], gcdlcm: ['48 180'], prime: [97], primechk: [97], roman: [2026], romannum: [2026], num2w: [12345],
+    fraction: [0.375], quad: [1, -3, -4], pyth: [3, 4], ratio: [2, 5, 8], bin: ['255'], numbase: ['255'], datasize: [1024], hhmm: ['1:30\n2:45\n0:50'],
+    ts: [1700000000], thousands: [1234567.891, 2], caesar: ['hello world', 3], slug: ['مرحبا بالعالم 2026'], slugify: ['مرحبا بالعالم 2026'],
+    wc: ['ده نص تجريبي عشان تشوف عدد الكلمات والحروف ووقت القراءة.'], hash: ['hello'], hashx: ['hello'], morse: ['SOS'], pwstr: ['Abc12345!xyz'], passmeter: ['Abc12345!xyz'],
+    extract: ['كلمني على ali@example.com أو زور https://example.com رقمي 01012345678'], clean: ['  سطر   فيه   مسافات   زيادة  '],
+    acro: ['الله أكبر من كل حاجة'], repeat: ['هاي', 3, ' '], layout: ['ا]شفخ'], tashkeel: ['السَّلَامُ عَلَيْكُمْ'], dedupe: ['تفاح\nموز\nتفاح\nبرتقال\nموز'],
+    shapes: [5], datediff: ['2026-12-03', '2027-01-01'], age: ['2000-05-04'], dow: ['2026-12-25'], units: [10]
+  };
+  function addExample(id, card) {
+    var vals = EX[id]; if (!vals || card.querySelector('.xs-ex')) return;
+    var sel = 'input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=button]),textarea';
+    var b = el('button', 'xs-ex'); b.type = 'button'; b.textContent = 'جرّب مثال جاهز';
+    b.onclick = function () {
+      var ins = [].filter.call(card.querySelectorAll(sel), function (x) { return !x.closest('.xs-wrap'); });
+      vals.forEach(function (v, i) { var f = ins[i]; if (!f) return; f.value = v; f.dispatchEvent(new Event('input', { bubbles: true })); f.dispatchEvent(new Event('change', { bubbles: true })); });
+      b.classList.add('done'); b.textContent = 'اتحط مثال، غيّر الأرقام براحتك';
+    };
+    var wrap = el('div', 'xs-exwrap'); wrap.appendChild(b);
+    card.insertBefore(wrap, card.querySelector('.xs-wrap'));
+  }
+
   function withInfo(cb) {
     if (window.__MXI) return cb();
-    var sc = document.createElement('script'); sc.charset = 'utf-8'; sc.src = 'info.js?v=10';
+    var sc = document.createElement('script'); sc.charset = 'utf-8'; sc.src = 'info.js?v=11';
     sc.onload = cb; sc.onerror = cb; document.head.appendChild(sc);
   }
   function extraSections(id) { withInfo(function () { extraSections2(id); }); }
   function extraSections2(id) {
     var t = BYID[id]; if (!t) return;
+    var ov0 = document.querySelector('.mx-ov'); if (!ov0 || ov0.dataset.tool !== id) return;
     var card = document.querySelector('.mx-ov .mx-card-b') || document.querySelector('.mx-ov .mx-card'); if (!card || card.querySelector('.xs-wrap')) return;
     var I = (window.__MXI && window.__MXI[id]) || INTRO[t.cat] || INTRO.text;
     var w = el('div', 'xs-wrap');
@@ -326,6 +353,7 @@
     if (rec.length) h += '<section class="xs xs-his"><h3>فتحتها قريب</h3><div class="xs-chips">' + rec.map(function (x) { return '<a href="#' + x + '" data-rel="' + x + '"><span>' + BYID[x].name + '</span></a>'; }).join('') + '</div></section>';
     w.innerHTML = h;
     card.appendChild(w);
+    addExample(id, card);
     [].forEach.call(w.querySelectorAll('[data-rel]'), function (a) {
       a.onclick = function (e) { e.preventDefault(); var o = document.querySelector('.mx-ov'); if (o) o.remove(); setTimeout(function () { openTool(a.dataset.rel); }, 40); };
     });

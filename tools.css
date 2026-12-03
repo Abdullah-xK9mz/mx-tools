@@ -166,3 +166,7 @@
 .xs p,.xs li{color:var(--ink2,inherit);opacity:1}
 .xs-chips a{background:transparent;color:var(--ink,#111)}
 .xs h3{opacity:1}
+.xs-exwrap{margin:14px 0 4px;display:flex}
+.xs-ex{border:1.5px dashed var(--c,#111);background:transparent;color:var(--c,#111);padding:10px 16px;border-radius:14px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;transition:transform .15s,background .15s,color .15s}
+.xs-ex:hover{background:var(--c,#111);color:#fff;transform:translateY(-1px)}
+.xs-ex.done{border-style:solid;opacity:.8}
