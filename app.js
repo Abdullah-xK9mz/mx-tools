@@ -284,10 +284,14 @@
     var s = document.createElement('script');
     s.charset = 'utf-8'; s.src = 'tools.js?v=4';
     s.onload = function () {
+      var s2 = document.createElement('script'); s2.charset = 'utf-8'; s2.src = 'games2.js?v=1';
+      s2.onload = s2.onerror = function () {
       setTimeout(function () {
         try { patch(window.__mx); } catch (e) { console.warn(e); }
         var list = pend; pend = []; list.forEach(function (f) { try { f(); } catch (e) { console.warn(e); } });
       }, 30);
+      };
+      document.head.appendChild(s2);
     };
     s.onerror = function () { $('#empty').hidden = false; $('#empty').textContent = 'مشكلة في تحميل الأداة، جرّب تحديث الصفحة'; };
     document.head.appendChild(s);
@@ -304,6 +308,8 @@
     text: ['أدوات النصوص: الصق، عدّل، وانسخ النتيجة.', ['الصق النص كله مرة واحدة.', 'استخدم زر النسخ بدل التحديد باليد.', 'جرّب أكتر من نمط وقارن.']],
     sec: ['أدوات التشفير والأمان بتشتغل بالكامل جوه المتصفح.', ['متستخدمش كلمة سر حقيقية في أدوات الاختبار.', 'الهاش والتشفير هنا للتعلّم والتحقق السريع.', 'كل حاجة بتتمسح لما تقفل الصفحة.']],
     dev: ['أدوات للمبرمجين: نسّق، حوّل، واختبر بسرعة.', ['الصق الكود أو JSON كما هو.', 'الأخطاء بتظهر برسالة واضحة.', 'استخدم النسخ بعد التنسيق.']],
+    g2d: ['ألعاب أركيد سريعة بتتلعب باللمس أو الكيبورد.', ['لو علقت ابدأ من جديد.']],
+    g3d: ['ألعاب ثلاثية الأبعاد بتشتغل على WebGL.', ['محتاجة نت أول مرة عشان تحميل المحرك.']],
     gboard: ['ألعاب لوحية كلاسيكية.', ['لو علقت ابدأ من جديد.']],
     party: ['أسئلة وألعاب خفيفة للتسلية.', ['لو علقت ابدأ من جديد.']],
     games: ['ألعاب خفيفة تلعبها لوحدك أو مع صحابك.', ['لو علقت ابدأ من جديد.', 'العب على وضع الأفقي لو الشاشة صغيرة.', 'رقمك القياسي بيتحفظ على جهازك.']]
@@ -336,7 +342,7 @@
 
   function withInfo(cb) {
     if (window.__MXI) return cb();
-    var sc = document.createElement('script'); sc.charset = 'utf-8'; sc.src = 'info.js?v=12';
+    var sc = document.createElement('script'); sc.charset = 'utf-8'; sc.src = 'info.js?v=13';
     sc.onload = cb; sc.onerror = cb; document.head.appendChild(sc);
   }
   function extraSections(id) { withInfo(function () { extraSections2(id); }); }
