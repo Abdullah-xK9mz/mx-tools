@@ -198,7 +198,7 @@
 
   function injectSkin() {
     if (SKIN_READY) return;
-    ['skin.css?v=5', 'tools.css?v=5', 'games.css?v=5', 'motion.css?v=5'].forEach(function (h) {
+    ['skin.css?v=6', 'colors.css?v=6', 'tools.css?v=6', 'games.css?v=6', 'motion.css?v=6'].forEach(function (h) {
       var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l);
     });
     SKIN_READY = true;
@@ -291,6 +291,40 @@
     document.head.appendChild(s);
   }
 
+
+  /* ---------- extra page sections: intro, tips, related, history ---------- */
+  var INTRO = {
+    time: ['أدوات الوقت والتواريخ بتحسبلك بدقة من غير ما تعد على صوابعك.', ['اكتب التواريخ بالأرقام الإنجليزية لو الحقل مش بيقبل العربي.', 'النتيجة بتتحدث لوحدها مع كل تغيير.', 'استخدم المؤقتات والعدّادات والشاشة لسه مفتوحة.']],
+    money: ['حاسبات المال بتشتغل على جهازك بس، ومفيش حاجة بتتبعت لأي مكان.', ['جرّب أرقام مختلفة وشوف الفرق في النتيجة على طول.', 'الأرقام تقريبية، راجع البنك أو الجهة الرسمية قبل أي قرار.', 'انسخ النتيجة وابعتها لأي حد.']],
+    math: ['أرقام وتحويلات سريعة، اكتب القيمة والنتيجة تظهر قدامك.', ['تقدر تكتب كسور وأرقام عشرية.', 'غيّر الوحدة وشوف باقي الوحدات.', 'النتائج مقرّبة لعدد منازل مناسب.']],
+    health: ['أدوات للصحة واللياقة والحياة اليومية، للاسترشاد فقط.', ['دي مش بديل لرأي الدكتور.', 'اكتب أرقامك الحقيقية عشان النتيجة تفيدك.', 'سجّل نتايجك وقارنها بعد أسبوع.']],
+    study: ['أدوات تساعدك تذاكر وتنظم وقتك وتخلص أسرع.', ['ابدأ بجلسة قصيرة وبعدين كبّرها.', 'اتحكم في المؤقت من غير ما تقفل الصفحة.', 'بياناتك بتتحفظ على جهازك.']],
+    text: ['أدوات النصوص: الصق، عدّل، وانسخ النتيجة.', ['الصق النص كله مرة واحدة.', 'استخدم زر النسخ بدل التحديد باليد.', 'جرّب أكتر من نمط وقارن.']],
+    sec: ['أدوات التشفير والأمان بتشتغل بالكامل جوه المتصفح.', ['متستخدمش كلمة سر حقيقية في أدوات الاختبار.', 'الهاش والتشفير هنا للتعلّم والتحقق السريع.', 'كل حاجة بتتمسح لما تقفل الصفحة.']],
+    dev: ['أدوات للمبرمجين: نسّق، حوّل، واختبر بسرعة.', ['الصق الكود أو JSON كما هو.', 'الأخطاء بتظهر برسالة واضحة.', 'استخدم النسخ بعد التنسيق.']],
+    game: ['ألعاب خفيفة تلعبها لوحدك أو مع صحابك.', ['لو علقت ابدأ من جديد.', 'العب على وضع الأفقي لو الشاشة صغيرة.', 'رقمك القياسي بيتحفظ على جهازك.']]
+  };
+  function extraSections(id) {
+    var t = BYID[id]; if (!t) return;
+    var card = document.querySelector('.mx-ov .mx-card'); if (!card || card.querySelector('.xs-wrap')) return;
+    var I = INTRO[t.cat] || INTRO.text;
+    var w = el('div', 'xs-wrap');
+    var h = '<section class="xs xs-intro"><h3>عن الأداة</h3><p><b>' + t.name + '</b> · ' + (CATNAME[t.cat] || '') + '. ' + I[0] + '</p></section>';
+    h += '<section class="xs xs-tips"><h3>نصايح</h3><ul>' + I[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></section>';
+    var rel = Object.keys(BYID).map(function (q) { return BYID[q]; }).filter(function (x) { return x.cat === t.cat && x.id !== id; });
+    var k = 0; for (var i = 0; i < id.length; i++) k += id.charCodeAt(i);
+    var pick = []; for (var j = 0; j < rel.length && pick.length < 6; j++) pick.push(rel[(k + j * 7) % rel.length]);
+    var seen = {}; pick = pick.filter(function (x) { if (seen[x.id]) return false; seen[x.id] = 1; return true; });
+    h += '<section class="xs xs-rel"><h3>أدوات مشابهة</h3><div class="xs-chips">' + pick.map(function (x) { return '<a href="#' + x.id + '" data-rel="' + x.id + '">' + MXI(iconOf(x), 16) + '<span>' + x.name + '</span></a>'; }).join('') + '</div></section>';
+    var rec = (store('mx.recent') || []).filter(function (x) { return x !== id && BYID[x]; }).slice(0, 6);
+    if (rec.length) h += '<section class="xs xs-his"><h3>فتحتها قريب</h3><div class="xs-chips">' + rec.map(function (x) { return '<a href="#' + x + '" data-rel="' + x + '"><span>' + BYID[x].name + '</span></a>'; }).join('') + '</div></section>';
+    w.innerHTML = h;
+    card.appendChild(w);
+    [].forEach.call(w.querySelectorAll('[data-rel]'), function (a) {
+      a.onclick = function (e) { e.preventDefault(); var o = document.querySelector('.mx-ov'); if (o) o.remove(); setTimeout(function () { openTool(a.dataset.rel); }, 40); };
+    });
+  }
+
   var openFlag = false;
   function openTool(id) {
     var t = BYID[id];
@@ -309,6 +343,7 @@
       if (!tool) { $('#empty').hidden = false; return; }
       try { tool.run(); } catch (e) { console.warn(e); MX.toast('حصلت مشكلة في الأداة'); }
       var ov = document.querySelector('.mx-ov');
+      setTimeout(function () { try { extraSections(id); } catch (e) { console.warn(e); } }, 60);
       if (ov) {
         document.body.classList.add('sheet-open');
         new MutationObserver(function (_, o) {

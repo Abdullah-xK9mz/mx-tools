@@ -67,3 +67,54 @@
 /* win / lose flourish */
 @keyframes mxPop{0%{transform:scale(.86);opacity:.4}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
 .mx-ov[data-cat="games"] .mx-card-b .mx-lbl{animation:mxPop .3s ease}
+
+/* ---------- more boards ---------- */
+.mx-ov[data-cat="games"] .mx-card-b > div[style*="grid"]{justify-items:center;align-content:center}
+.mx-ov[data-cat="games"] .mx-card-b > div[style*="grid"] > div:empty{background:color-mix(in srgb,var(--c,#e11d48) 6%,var(--popover))}
+.mx-ov[data-cat="games"] .mx-card-b > div[style*="grid"] > div:not(:empty){font-weight:800}
+.mx-ov[data-cat="games"] .mx-card-b input{text-align:center;font-size:18px;font-weight:700;min-height:50px}
+.mx-ov[data-cat="games"] .mx-card-b select{min-height:48px;font-weight:600}
+.mx-ov[data-tool="guess"] .mx-card-b input{font-size:28px;font-weight:800;letter-spacing:.1em;text-align:center;min-height:66px;border-radius:18px}
+.mx-ov[data-tool="rps"] .mx-card-b .mx-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
+.mx-ov[data-tool="rps"] .mx-card-b .mx-b{min-height:88px;font-size:26px;border-radius:20px}
+.mx-ov[data-tool="flags"] .mx-card-b div[style*="grid"] > *,
+.mx-ov[data-tool="nummem"] .mx-card-b div[style*="grid"] > *{font-size:22px;min-height:56px;display:grid;place-items:center}
+.mx-ov[data-tool="quiz"] .mx-card-b div[style*="font-size"],
+.mx-ov[data-tool="mathsprint"] .mx-card-b div[style*="font-size"],
+.mx-ov[data-tool="stroop"] .mx-card-b div[style*="font-size"]{font-size:44px!important;font-weight:800;letter-spacing:-.02em;padding:14px 0}
+.mx-ov[data-tool="quiz"] .mx-card-b .mx-b,
+.mx-ov[data-tool="mathsprint"] .mx-card-b .mx-b{min-width:64px;font-size:17px}
+.mx-ov[data-tool="memgame"] .mx-card-b div[style*="grid"]{gap:10px;padding:18px;border-radius:26px}
+.mx-ov[data-tool="memgame"] .mx-card-b div[style*="grid"] > *{min-width:64px;min-height:64px;display:grid;place-items:center;font-size:28px}
+.mx-ov[data-tool="simon"] .mx-card-b div[style*="grid"]{gap:12px;padding:20px;border-radius:32px}
+.mx-ov[data-tool="simon"] .mx-card-b div[style*="grid"] > *{min-width:96px;min-height:96px;border-radius:26px}
+.mx-ov[data-tool="mines"] .mx-card-b div[style*="grid"]{gap:6px;padding:14px}
+.mx-ov[data-tool="slide"] .mx-card-b div[style*="grid"]{gap:8px;padding:16px;border-radius:26px}
+.mx-ov[data-tool="slide"] .mx-card-b div[style*="grid"] > *{font-size:24px;min-width:64px;min-height:64px;display:grid;place-items:center}
+.mx-ov[data-tool="dice"] .mx-card-b div[style*="font-size"],
+.mx-ov[data-tool="score"] .mx-card-b div[style*="font-size"],
+.mx-ov[data-tool="decide"] .mx-card-b div[style*="font-size"]{font-size:52px!important;font-weight:800;letter-spacing:-.02em;padding:12px 0}
+.mx-ov[data-tool="reaction"] .mx-card-b .mx-b{
+  min-height:200px;font-size:24px;border-radius:28px;width:100%;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c,#e11d48) 14%,var(--popover)),color-mix(in srgb,var(--c2,#8b5cf6) 12%,var(--popover)));
+  border:1px solid color-mix(in srgb,var(--c,#e11d48) 26%,var(--border));
+}
+.mx-ov[data-tool="truthdare"] .mx-card-b,
+.mx-ov[data-tool="wyr"] .mx-card-b,
+.mx-ov[data-tool="trivia"] .mx-card-b,
+.mx-ov[data-tool="riddles"] .mx-card-b{font-size:16.5px;line-height:1.75}
+.mx-ov[data-tool="truthdare"] .mx-card-b .mx-lbl,
+.mx-ov[data-tool="wyr"] .mx-card-b .mx-lbl,
+.mx-ov[data-tool="trivia"] .mx-card-b .mx-lbl{
+  font-size:17px;line-height:1.7;padding:18px 20px;border-radius:18px;text-align:center;
+  background:color-mix(in srgb,var(--c,#e11d48) 7%,var(--popover));
+  border:1px solid color-mix(in srgb,var(--c,#e11d48) 16%,var(--border));color:inherit;
+}
+.mx-ov[data-tool="typetest"] .mx-card-b,
+.mx-ov[data-tool="typetestx"] .mx-card-b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.mx-ov[data-tool="typetest"] .mx-card-b textarea,
+.mx-ov[data-tool="typetestx"] .mx-card-b textarea{font-size:15px;min-height:110px;direction:ltr;text-align:left}
+.mx-ov[data-tool="noise"] .mx-card-b .mx-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;width:100%}
+.mx-ov[data-tool="hangman"] .mx-card-b canvas{border-radius:18px;background:color-mix(in srgb,var(--c,#0ea5e9) 6%,var(--popover))}
+@keyframes mxWin{0%{transform:scale(.9);filter:saturate(.4)}50%{transform:scale(1.04);filter:saturate(1.4)}100%{transform:scale(1);filter:saturate(1)}}
+.mx-ov[data-cat="games"] .mx-card-b .mx-b.pri:focus{animation:mxWin .5s ease}
