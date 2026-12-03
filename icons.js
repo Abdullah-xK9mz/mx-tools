@@ -82,72 +82,15 @@
   var CAT = { time: 'clock', money: 'wallet', math: 'sigma', health: 'activity', study: 'book', text: 'text', sec: 'shield', dev: 'code', games: 'gamepad' };
   window.MXI.cat = function (c) { return CAT[c] || 'grid'; };
 
-  var RULES = [
-    [/xo|tic|c4|connect|مربع|إكس/, 'grid'],
-    [/2048|slide|puzzle|أحجية/, 'grid'],
-    [/snake|ثعبان/, 'activity'],
-    [/wordle|hangman|جلاد|anagram|حروف/, 'text'],
-    [/mines|لغام/, 'flag'],
-    [/dice|نرد|random|عشوائ|قرعة|عجل/, 'dice'],
-    [/chess|شطرنج/, 'hourglass'],
-    [/memory|ذاكرة|memgame/, 'layers'],
-    [/piano|بيانو|music|نغم|noise|ضوضاء/, 'music'],
-    [/quiz|trivia|كويز|معلومات|سؤال|riddle|لغز/, 'question'],
-    [/horoscope|أبراج|شخصية|personality|حظ/, 'moon'],
-    [/ship|صداقة|حقيقة|تحدي|truth|dare/, 'heart'],
-    [/flag|أعلام/, 'flag'],
-    [/speed|سرعة|reaction|رد الفعل|pace|جري/, 'activity'],
-    [/type|كتابة|typing/, 'type'],
-    [/score|نقاط|تحدي|challenge/, 'trophy'],
-    [/stroop|تركيز/, 'eye'],
-    [/quote|حكمة|اقتباس|qcard/, 'sparkles'],
-    [/loan|قسط|قرض|bank|بنك/, 'bank'],
-    [/zakat|زكاة/, 'money'],
-    [/vat|ضريبة|tip|إكرامية|bill|حساب|disc|خصم|percent|نسبة|margin|ربح|pchange|salary|مرتب|unitprice|thousands|فواصل/, 'percent'],
-    [/compound|فايدة|savings|حصالة|invest/, 'chart'],
-    [/currency|عملة|سعر الصرف/, 'money'],
-    [/expense|مصاريف|subs|اشتراك|debt|فلوس|wishlist|أمنيات/, 'wallet'],
-    [/bmi|كتلة|weight|وزن|idealw|bmr|سعرات|calorie/, 'scale'],
-    [/water|مية|مياه/, 'droplet'],
-    [/sleep|نوم/, 'moon'],
-    [/gym|جيم|dumbbell|تمرين/, 'dumbbell'],
-    [/fuel|بنزين|cook|طبخ|apple|food/, 'apple'],
-    [/habit|عادة|streak/, 'flame'],
-    [/gpa|معدل|grade|درجات|درجة/, 'graduation'],
-    [/study|مذاكرة|plan|خطة|timetable|جدول|homework|واجب|flashcard|كارد/, 'book'],
-    [/pomo|بومودورو|timer|مؤقت|countdown|عد تنازلي|stopwatch|ساعة إيقاف|swatch/, 'timer'],
-    [/reminder|تذكير|rem\b/, 'alarm'],
-    [/untilclock|ساعة معينة/, 'hourglass'],
-    [/date|تاريخ|hijri|هجري|age|عمر|birthday|عيد ميلاد|event|حدث|dow|bizdays|ts\b|epoch|timestamp/, 'calendar'],
-    [/prayer|صلاة/, 'compass'],
-    [/clock|ساعة العالم|tzconv|تحويل الوقت|hhmm/, 'clock'],
-    [/morse|مورس/, 'activity'],
-    [/caesar|قيصر|secret|سرية|encrypt|تشفير|encdec|b64|base64/, 'key'],
-    [/hash|بصمة/, 'hash'],
-    [/password|passgen|باسورد|كلمة سر|passmeter/, 'lock'],
-    [/uuid|معرف/, 'pin'],
-    [/json|xml|csv|html|ascii|unicode|slug|url|link|رابط|لينك/, 'code'],
-    [/regex|تعبير/, 'terminal'],
-    [/color|لون|contrast|تباين|gradient|تدرج|shades|درجات/, 'palette'],
-    [/photo|صورة|image|draw|رسم|aspect|أبعاد/, 'image'],
-    [/device|جهاز|battery|بطارية/, 'phone'],
-    [/text|نص|word|كلمة|letter|حرف|palin|متناظر|reverse|عكس|shuffle|خلط|sort|ترتيب|dedupe|مكرر|clean|مساف|find|استبدال|prefix|سطر|list|قائمة|extract|استخراج|occur|تكرار|fancy|زخرف|nickname|kaolib|tashkeel|تشكيل|layout|كيبورد|acro|اختصار|repeat|secret|emojistats|diff|مقارن/, 'text'],
-    [/unit|وحد|convert|تحويل|datasize|dataconv|bin|numbase|ثنائي|hex|roman|روماني|digits|أرقام/, 'ruler'],
-    [/prime|أولي|gcd|قاسم|quad|معادلة|pyth|فيثاغور|shapes|مساحة|ratio|تناسب|avg|متوسط|fraction|كسر|math|حساب/, 'calculator'],
-    [/goal|هدف/, 'target'],
-    [/readlater|اقرأ بعدين/, 'bookmark'],
-    [/reading|قراءة|قراءتي/, 'book'],
-    [/mood|مزاج/, 'bulb'],
-    [/list|قائمة|lists|counters|عدّاد/, 'list'],
-    [/todo|مهم|task/, 'checklist'],
-    [/backup|نسخة/, 'database'],
-    [/notes|ملاحظ/, 'note'],
-    [/shop|شراء|wishlist/, 'tag']
-  ];
+  var MAP={'dedupe':'sort','styles':'type','texttools':'text','qcard':'image','slug':'link','lorem':'text','tashkeel':'text','layout':'type','shuffle':'sort','findrep':'search','listmk':'list','secret':'key','acro':'type','palin':'text','repeat':'sort','ascii':'code','clean':'text','extract':'filter','occur':'chart','prefix':'list','csvmd':'grid','urlp':'link','clip':'note','linkclean':'link','phonetools':'phone','diff':'text','textfx':'sparkles','fancy':'sparkles','kaolib':'sparkles','emojistats':'chart','repeatx':'sort','textcase':'type','diffx':'text','loremx':'text','slugify':'link','lettercount':'chart','textrev':'sort','palinchk':'text','vowelcnt':'chart','listshuffle':'sort','listsort':'sort','nickname':'sparkles','wc':'text','notes':'note','todo':'checklist','backup':'database','gpa':'graduation','lists':'list','counters':'list','flashcards':'layers','goals':'target','reading':'book','homework':'book','grades':'chart','timetable':'calendar','readlater':'bookmark','speedread':'book','vocab':'graduation','studyplan':'calendar','readtime':'hourglass','rem':'alarm','timer':'timer','dates':'calendar','prayer':'compass','clock':'clock','events':'calendar','age':'calendar','datediff':'calendar','ts':'calendar','hhmm':'clock','sleep':'moon','tzconv':'globe','hijri':'moon','dow':'calendar','bizdays':'calendar','untilclock':'hourglass','chessclock':'hourglass','swatch':'stopwatch','agecalc':'calendar','pomo':'timer','sleepcalc':'moon','stopwatch':'stopwatch','countdown':'timer','epochx':'clock','bill':'percent','currency':'money','percent':'percent','loan':'bank','zakat':'money','vat':'percent','compound':'chart','margin':'percent','pchange':'chart','disc2':'percent','unitprice':'scale','salary':'wallet','thousands':'ruler','expenses':'wallet','savings':'wallet','wishlist':'tag','debts':'wallet','subs':'wallet','tipcalc':'percent','loancalc':'bank','pct':'percent','zakatc':'money','loansim':'bank','units':'ruler','roman':'ruler','digits':'hash','bin':'hash','avg':'chart','gcd':'sigma','prime':'calculator','num2w':'type','datasize':'ruler','aspect':'image','fraction':'calculator','quad':'calculator','pyth':'ruler','shapes':'compass','ratio':'sigma','rand':'dice','convert':'ruler','dataconv':'ruler','numbase':'hash','aspectcalc':'image','gcdlcm':'sigma','primechk':'calculator','romannum':'ruler','numconv':'hash','bmi':'scale','speed':'activity','fuel':'droplet','cook':'apple','water':'droplet','bmr':'flame','idealw':'scale','pace':'activity','habits':'flame','mood':'bulb','gym':'dumbbell','calories':'apple','fuelc':'droplet','bmic':'scale','idealwc':'scale','waterc':'droplet','pacec':'activity','passgen':'lock','b64':'key','morse':'activity','caesar':'key','hash':'hash','html':'code','txtbin':'code','pwstr':'lock','encdec':'key','uuidx':'pin','morsex':'activity','passgenx':'lock','hashx':'hash','passmeter':'lock','urlenc':'link','base64x':'key','htmlenc':'code','uuid':'pin','photo':'image','json':'code','color':'palette','draw':'image','regex':'terminal','contrast':'eye','shades':'palette','gradient':'palette','device':'phone','colorlab':'palette','jsonfmt':'code','rgbhex':'palette','fun':'dice','teams':'dice','typetest':'type','xo':'grid','rps':'scissors','memgame':'layers','guess':'question','reaction':'activity','quiz':'calculator','g2048':'grid','snakeg':'activity','score':'trophy','truthdare':'heart','wyr':'question','trivia':'question','hangman':'text','piano':'music','noise':'music','challenge':'rocket','ttlie':'heart','ship':'heart','horoscope':'moon','riddles':'question','nummem':'bulb','simon':'layers','personality':'bulb','wordle':'grid','anagram':'sort','flags':'flag','dice':'dice','mines':'flag','c4':'grid','slide':'grid','mathsprint':'calculator','stroop':'eye','decide':'compass','teamrnd':'dice','typetestx':'type','quote':'sparkles','randpick':'dice'};
 
   window.MXI.forTool = function (id, name) {
+    if (MAP[id]) return MAP[id];
     var s = (id + ' ' + (name || '')).toLowerCase();
-    for (var i = 0; i < RULES.length; i++) if (RULES[i][0].test(s)) return RULES[i][1];
+    var R = [[/calculator|حاسب|قسط|قرض|نسب/, 'calculator'], [/timer|مؤقت/, 'timer'], [/clock|ساعة/, 'clock'],
+      [/date|تاريخ|calendar|تقويم/, 'calendar'], [/money|عملة|فلوس|مال/, 'money'], [/color|لون/, 'palette'],
+      [/hash|بصمة/, 'hash'], [/text|نص/, 'text'], [/game|لعبة/, 'gamepad'], [/note|ملاحظ/, 'note']];
+    for (var i = 0; i < R.length; i++) if (R[i][0].test(s)) return R[i][1];
     return null;
   };
 })();
