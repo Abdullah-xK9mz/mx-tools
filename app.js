@@ -304,12 +304,18 @@
     dev: ['أدوات للمبرمجين: نسّق، حوّل، واختبر بسرعة.', ['الصق الكود أو JSON كما هو.', 'الأخطاء بتظهر برسالة واضحة.', 'استخدم النسخ بعد التنسيق.']],
     games: ['ألعاب خفيفة تلعبها لوحدك أو مع صحابك.', ['لو علقت ابدأ من جديد.', 'العب على وضع الأفقي لو الشاشة صغيرة.', 'رقمك القياسي بيتحفظ على جهازك.']]
   };
-  function extraSections(id) {
+  function withInfo(cb) {
+    if (window.__MXI) return cb();
+    var sc = document.createElement('script'); sc.charset = 'utf-8'; sc.src = 'info.js?v=10';
+    sc.onload = cb; sc.onerror = cb; document.head.appendChild(sc);
+  }
+  function extraSections(id) { withInfo(function () { extraSections2(id); }); }
+  function extraSections2(id) {
     var t = BYID[id]; if (!t) return;
     var card = document.querySelector('.mx-ov .mx-card-b') || document.querySelector('.mx-ov .mx-card'); if (!card || card.querySelector('.xs-wrap')) return;
-    var I = INTRO[t.cat] || INTRO.text;
+    var I = (window.__MXI && window.__MXI[id]) || INTRO[t.cat] || INTRO.text;
     var w = el('div', 'xs-wrap');
-    var h = '<section class="xs xs-intro"><h3>عن الأداة</h3><p><b>' + t.name + '</b> · ' + (CATNAME[t.cat] || '') + '. ' + I[0] + '</p></section>';
+    var h = '<section class="xs xs-intro"><h3>عن الأداة</h3><p><b>' + t.name + '</b> · ' + (CATNAME[t.cat] || '') + '</p><p>' + I[0] + '</p></section>';
     h += '<section class="xs xs-tips"><h3>نصايح</h3><ul>' + I[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></section>';
     var rel = Object.keys(BYID).map(function (q) { return BYID[q]; }).filter(function (x) { return x.cat === t.cat && x.id !== id; });
     var k = 0; for (var i = 0; i < id.length; i++) k += id.charCodeAt(i);
