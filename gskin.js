@@ -11,12 +11,12 @@
   function css(id) {
     if (loaded[id]) return; loaded[id] = 1;
     var l = document.createElement('link');
-    l.rel = 'stylesheet'; l.href = 'gcss/' + id + '.css?v=1'; l.setAttribute('data-g', id);
+    l.rel = 'stylesheet'; l.href = 'gcss/' + id + '.css?v=2'; l.setAttribute('data-g', id);
     document.head.appendChild(l);
   }
   function shared() {
     if (loaded.__s) return; loaded.__s = 1;
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'gskin.css?v=1';
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'gskin.css?v=2';
     document.head.appendChild(l);
   }
 
@@ -34,6 +34,7 @@
       if (c.dataset.v === undefined && !c.dataset.k) {
         var tx = (c.textContent || '').trim(), bg = c.style.background || '';
         if (id === 'xo') c.dataset.v = tx ? tx.toLowerCase() : '';
+        else if (id === 'mines') c.dataset.v = tx;
         else if (id === 'g2048') c.dataset.v = tx;
         else if (id === 'snakeg') {
           if (/231, 76, 60|e74c3c/.test(bg)) c.dataset.k = 'food';
