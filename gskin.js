@@ -91,11 +91,14 @@
   }
 
   setInterval(function () {
-    var ov = document.querySelector('.mx-ov.gpage');
+    var ov = document.querySelector('.mx-ov');
     if (!ov) return;
+    var id = ov.getAttribute('data-tool');
+    if (!id || !IS[id]) return;
+    if (!ov.classList.contains('gpage')) { decorate(id); return; }
     var card = ov.querySelector('.mx-card-b') || ov.querySelector('.mx-card');
-    if (card) tag(card, ov.getAttribute('data-g'));
-  }, 400);
+    if (card) tag(card, id);
+  }, 350);
 
   var prev = window.__openTool;
   window.__openTool = function (id) {
