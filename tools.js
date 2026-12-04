@@ -2362,7 +2362,7 @@ window.__mx && window.__mx.module('games', function (MX) {
     var scl = h('div', { class: 'mx-lbl', style: 'text-align:center' });
     function score() { MX.set('games.xo', sc); scl.textContent = '🏆 ' + sc.w + ' · ❌ ' + sc.l + ' · 🤝 ' + sc.d; }
     var cells = [];
-    function draw() { cells.forEach(function (c, i) { c.textContent = b[i] || ''; }); }
+    function draw() { cells.forEach(function (c, i) { c.textContent = b[i] || ''; c.dataset.v = b[i] ? b[i].toLowerCase() : ''; }); }
     function fin(w) {
       over = true;
       if (w === 'X') { sc.w++; st.textContent = T('كسبت! 🎉', 'You win! 🎉'); }
@@ -2946,9 +2946,7 @@ window.__mx && window.__mx.module('more2', function (MX) {
       cells.forEach(function (c, i) {
         var v = s.b[i];
         c.textContent = v || '';
-        var shade = v ? Math.min(9, Math.log2(v)) : 0;
-        c.style.background = v ? 'hsl(' + (28 + shade * 9) + ',70%,' + (62 - shade * 3) + '%)' : 'var(--border,#444)';
-        c.style.color = shade > 2 ? '#fff' : 'inherit';
+        c.dataset.v = v || '';
       });
       if (s.score > best) { best = s.score; MX.set('games.2048.best', best); }
       st.textContent = T('النقاط: ', 'Score: ') + s.score + ' · ' + T('أحسن: ', 'Best: ') + best + (s.won ? ' · 🏆' : '') + (s.over ? ' · ' + T('خلصت اللعبة', 'Game over') : '');
@@ -3010,9 +3008,9 @@ window.__mx && window.__mx.module('more2', function (MX) {
     var alive = true;
     function draw() {
       var s = snk.s;
-      px.forEach(function (p) { p.style.background = 'var(--border,#3a3a3a)'; });
-      if (s.food) px[s.food[0] * 12 + s.food[1]].style.background = '#e74c3c';
-      s.body.forEach(function (p, i) { px[p[0] * 12 + p[1]].style.background = i ? '#27ae60' : '#2ecc71'; });
+      px.forEach(function (p) { p.dataset.k = ''; });
+      if (s.food) px[s.food[0] * 12 + s.food[1]].dataset.k = 'food';
+      s.body.forEach(function (p, i) { px[p[0] * 12 + p[1]].dataset.k = i ? 'body' : 'head'; });
       if (s.eaten > best) { best = s.eaten; MX.set('games.snake.best', best); }
       st.textContent = '🍎 ' + s.eaten + ' · ' + T('أحسن: ', 'Best: ') + best + (s.dead ? ' · ' + T('خسرت! اضغط جديد', 'Dead! Tap new') : '');
     }
@@ -5040,10 +5038,12 @@ window.__mx && window.__mx.module('games4', function (MX) {
       st.textContent = s.over ? (s.winner ? (s.winner === 1 ? T('الأحمر كسب! 🔴', 'Red wins! 🔴') : T('الأصفر كسب! 🟡', 'Yellow wins! 🟡')) : T('تعادل!', 'Draw!')) : (s.turn === 1 ? T('دور الأحمر 🔴', 'Red to play 🔴') : T('دور الأصفر 🟡', 'Yellow to play 🟡'));
       for (var i = 0; i < 42; i++) (function (i) {
         var v = s.b[i];
-        grid.appendChild(h('button', {
-          type: 'button', style: 'width:38px;height:38px;border-radius:50%;border:none;font-size:16px;background:' + (v === 1 ? '#e5484d' : v === 2 ? '#e5a50a' : '#2a2a35'),
+        var cb = h('button', {
+          type: 'button', style: 'width:38px;height:38px;border-radius:50%;border:none;font-size:16px',
           onclick: function () { G.c4.drop(i % 7); render(); }
-        }, v ? '' : ''));
+        }, '');
+        cb.dataset.v = v ? String(v) : '';
+        grid.appendChild(cb);
       })(i);
     }
     G.c4.start(); render();
