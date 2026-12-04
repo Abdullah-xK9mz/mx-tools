@@ -1,0 +1,9 @@
+/* Memory match — card backs with flip */
+.mx-ov[data-g="memgame"] .g-board{display:grid!important;gap:8px!important;padding:12px!important;background:#101319!important;border-radius:20px!important;width:min(86vw,340px)!important;margin:12px auto!important}
+.mx-ov[data-g="memgame"] .g-cell{height:62px!important;border-radius:12px!important;border:0!important;font-size:26px!important;background:repeating-linear-gradient(45deg,#1f3b73,#1f3b73 7px,#27498c 7px,#27498c 14px)!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12),0 6px 14px -10px #000!important;transition:transform .16s,background .16s;transform-style:preserve-3d}
+.mx-ov[data-g="memgame"] .g-cell:not(:empty){background:#fff!important;color:#111!important;transform:rotateY(0) scale(1.02);box-shadow:0 8px 18px -10px rgba(0,0,0,.6)!important}
+.mx-ov[data-g="memgame"] .g-cell:active{transform:scale(.96)}
+.mx-ov[data-g="memgame"] .g-msg{font-size:13px!important;font-weight:700!important}
+[data-theme="dark"] .mx-ov[data-g="memgame"] .g-board{background:#e8eaf0!important}
+[data-theme="dark"] .mx-ov[data-g="memgame"] .g-cell{background:repeating-linear-gradient(45deg,#2c3b5c,#2c3b5c 7px,#354870 7px,#354870 14px)!important}
+[data-theme="dark"] .mx-ov[data-g="memgame"] .g-cell:not(:empty){background:#15171c!important;color:#f4f4f5!important}

@@ -1,0 +1,10 @@
+/* Anagram — editorial type with highlighter */
+.mx-ov[data-g="anagram"] .g-msg{letter-spacing:.32em!important;font-family:ui-serif,Georgia,serif!important;font-weight:700!important}
+.mx-ov[data-g="anagram"] .mx-row{gap:8px!important;justify-content:center}
+.mx-ov[data-g="anagram"] .mx-in{font-family:ui-serif,Georgia,serif!important;font-size:22px!important;letter-spacing:.18em!important;text-align:center!important;border:0!important;border-bottom:3px solid #111!important;border-radius:0!important;background:transparent!important;padding:8px 4px!important;max-width:280px}
+.mx-ov[data-g="anagram"] .g-cell{border-radius:4px!important;border:0!important;background:#ffe680!important;color:#141414!important;font-weight:900!important;box-shadow:2px 2px 0 #141414!important;font-size:19px!important;padding:6px 10px!important;transform:rotate(-1.2deg)}
+.mx-ov[data-g="anagram"] .g-cell:nth-child(even){transform:rotate(1.4deg);background:#b8f2c9!important}
+.mx-ov[data-g="anagram"] .g-btn{border-radius:2px!important;font-weight:800!important;letter-spacing:.06em;text-transform:uppercase;font-size:12.5px!important}
+[data-theme="dark"] .mx-ov[data-g="anagram"] .mx-in{border-bottom-color:#f4f4f5!important;color:#f4f4f5!important}
+[data-theme="dark"] .mx-ov[data-g="anagram"] .g-cell{background:#f5d84a!important;color:#0b0b0e!important;box-shadow:2px 2px 0 #0b0b0e!important}
+[data-theme="dark"] .mx-ov[data-g="anagram"] .g-cell:nth-child(even){background:#7ee2a8!important}

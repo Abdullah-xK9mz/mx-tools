@@ -1,0 +1,8 @@
+/* Guess the flag — atlas card */
+.mx-ov[data-g="flags"] .g-msg:first-of-type{font-size:74px!important;line-height:1.15!important;filter:drop-shadow(0 12px 20px rgba(0,0,0,.25))}
+.mx-ov[data-g="flags"] .g-board{display:grid!important;gap:8px!important;width:min(88vw,360px)!important;margin:10px auto!important;padding:0!important;background:transparent!important}
+.mx-ov[data-g="flags"] .g-board .g-cell{background:#fff!important;border:1.5px solid #14161b!important;border-radius:999px!important;padding:11px 10px!important;font-weight:800!important;font-size:14px!important;color:#14161b!important;box-shadow:0 2px 0 #14161b!important;transition:transform .1s,background .12s}
+.mx-ov[data-g="flags"] .g-board .g-cell:hover{background:#f2f2f4!important}
+.mx-ov[data-g="flags"] .g-board .g-cell:active{transform:translateY(2px);box-shadow:none!important}
+[data-theme="dark"] .mx-ov[data-g="flags"] .g-board .g-cell{background:#15171c!important;border-color:#f4f4f5!important;color:#f4f4f5!important;box-shadow:0 2px 0 #f4f4f5!important}
+[data-theme="dark"] .mx-ov[data-g="flags"] .g-board .g-cell:hover{background:#22262f!important}

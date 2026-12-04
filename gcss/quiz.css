@@ -1,0 +1,6 @@
+/* Quick math quiz — exam card */
+.mx-ov[data-g="quiz"] .g-msg:first-of-type{font-family:ui-monospace,Menlo,monospace!important;font-size:30px!important;font-weight:900!important;letter-spacing:.06em;padding:12px 0!important}
+.mx-ov[data-g="quiz"] .mx-row{gap:8px!important;justify-content:center;flex-wrap:wrap}
+.mx-ov[data-g="quiz"] .mx-row .g-btn{min-width:76px;border-radius:12px!important;border:1.5px solid #14161b!important;background:#fff!important;color:#14161b!important;font-weight:800!important;font-size:17px!important;box-shadow:0 3px 0 #14161b!important;padding:12px 14px!important}
+.mx-ov[data-g="quiz"] .mx-row .g-btn:active{transform:translateY(3px);box-shadow:none!important}
+[data-theme="dark"] .mx-ov[data-g="quiz"] .mx-row .g-btn{background:#15171c!important;border-color:#f4f4f5!important;color:#f4f4f5!important;box-shadow:0 3px 0 #f4f4f5!important}

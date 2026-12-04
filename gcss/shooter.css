@@ -1,0 +1,5 @@
+/* Shooter — arcade cabinet */
+.mx-ov[data-g="shooter"] .g-wrap{padding:10px!important;border-radius:16px!important;background:#05060a!important;box-shadow:inset 0 0 0 2px #1f2937,0 0 60px -20px #38bdf8!important}
+.mx-ov[data-g="shooter"] .g-canvas{display:block;margin:0 auto;max-width:100%;border-radius:8px!important}
+.mx-ov[data-g="shooter"] .g-hud{font-family:ui-monospace,Menlo,monospace!important;color:#7dd3fc!important;font-weight:800!important;letter-spacing:.12em;font-size:12px!important}
+.mx-ov[data-g="shooter"] .g-btn{border-radius:999px!important;font-weight:800!important}

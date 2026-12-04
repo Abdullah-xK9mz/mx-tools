@@ -1,0 +1,5 @@
+/* Mini piano — ivory keys on black body */
+.mx-ov[data-g="piano"] .mx-row{gap:3px!important;justify-content:center;padding:12px 10px!important;background:#0b0b0e!important;border-radius:14px!important;box-shadow:inset 0 6px 14px rgba(0,0,0,.7)}
+.mx-ov[data-g="piano"] .mx-row .g-btn{height:104px!important;width:38px!important;border-radius:0 0 7px 7px!important;border:0!important;background:linear-gradient(180deg,#fdfdfd,#e4e4e7)!important;color:#3f3f46!important;font-size:11px!important;font-weight:800!important;box-shadow:0 3px 0 #a1a1aa,inset 0 -6px 10px rgba(0,0,0,.08)!important;padding:0 0 6px!important;display:flex!important;align-items:flex-end;justify-content:center;transition:transform .06s,background .06s}
+.mx-ov[data-g="piano"] .mx-row .g-btn:active{transform:translateY(3px);background:linear-gradient(180deg,#d4d4d8,#f4f4f5)!important;box-shadow:0 0 0 #a1a1aa!important}
+.mx-ov[data-g="piano"] .g-msg{font-size:12px!important;opacity:.7}

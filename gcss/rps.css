@@ -1,0 +1,7 @@
+/* Rock paper scissors — arcade buttons */
+.mx-ov[data-g="rps"] .mx-row{gap:10px!important;justify-content:center}
+.mx-ov[data-g="rps"] .mx-row .g-btn{height:64px!important;flex:1!important;border-radius:18px!important;border:0!important;font-size:30px!important;background:#fff!important;box-shadow:0 4px 0 #d4d4d8,0 12px 24px -18px #000!important;transition:transform .08s}
+.mx-ov[data-g="rps"] .mx-row .g-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #d4d4d8!important}
+.mx-ov[data-g="rps"] .g-msg:nth-of-type(2){font-size:20px!important;font-weight:900!important;min-height:30px}
+.mx-ov[data-g="rps"] .g-msg{letter-spacing:.02em}
+[data-theme="dark"] .mx-ov[data-g="rps"] .mx-row .g-btn{background:#1b1f27!important;box-shadow:0 4px 0 #0a0c10!important}

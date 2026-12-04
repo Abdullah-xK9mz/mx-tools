@@ -1,0 +1,9 @@
+/* 8-puzzle — plastic tiles on slate */
+.mx-ov[data-g="slide"] .g-board{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:6px!important;padding:10px!important;background:#1c1f26!important;border-radius:22px!important;width:min(78vw,300px)!important;margin:12px auto!important;box-shadow:0 26px 50px -32px rgba(0,0,0,.8)}
+.mx-ov[data-g="slide"] .g-cell{width:auto!important;height:auto!important;aspect-ratio:1;border-radius:12px!important;border:0!important;font-size:26px!important;font-weight:900!important;background:linear-gradient(180deg,#fbfbfd,#e7e9ee)!important;color:#16181d!important;box-shadow:0 2px 0 #b9bdc7,0 6px 14px -8px rgba(0,0,0,.7)!important;transition:transform .1s,box-shadow .1s}
+.mx-ov[data-g="slide"] .g-cell:active{transform:translateY(1px);box-shadow:0 1px 0 #b9bdc7}
+.mx-ov[data-g="slide"] .g-cell:empty{background:#262a33!important;box-shadow:none!important;pointer-events:none}
+.mx-ov[data-g="slide"] .g-msg{font-size:13px!important;font-weight:700!important;color:inherit;opacity:.75}
+[data-theme="dark"] .mx-ov[data-g="slide"] .g-board{background:#e6e8ee!important}
+[data-theme="dark"] .mx-ov[data-g="slide"] .g-cell{background:linear-gradient(180deg,#2c313b,#1a1e25)!important;color:#f4f4f5!important;box-shadow:0 2px 0 #0d0f13,0 6px 14px -8px rgba(0,0,0,.8)!important}
+[data-theme="dark"] .mx-ov[data-g="slide"] .g-cell:empty{background:#12151a!important}

@@ -1,0 +1,8 @@
+/* Score keeper — stadium board */
+.mx-ov[data-g="score"] .g-msg:first-of-type,.mx-ov[data-g="score"] .g-msg{font-variant-numeric:tabular-nums}
+.mx-ov[data-g="score"] .mx-row{gap:8px!important;justify-content:center;align-items:center;padding:10px!important;background:#0b0b0e!important;border-radius:16px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.mx-ov[data-g="score"] .mx-row .g-btn{border-radius:10px!important;border:0!important;background:#1f232b!important;color:#f4f4f5!important;font-weight:900!important;font-size:15px!important;box-shadow:0 2px 0 #000!important}
+.mx-ov[data-g="score"] .mx-row .g-btn:active{transform:translateY(2px);box-shadow:none!important}
+.mx-ov[data-g="score"] .mx-in{border-radius:10px!important;text-align:center!important;font-weight:900!important;font-variant-numeric:tabular-nums}
+[data-theme="dark"] .mx-ov[data-g="score"] .mx-row{background:#e8eaf0!important}
+[data-theme="dark"] .mx-ov[data-g="score"] .mx-row .g-btn{background:#15171c!important}

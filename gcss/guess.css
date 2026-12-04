@@ -1,0 +1,7 @@
+/* Guess the number — warm minimal */
+.mx-ov[data-g="guess"] .g-msg:first-of-type{font-size:16px!important;font-weight:800!important;line-height:1.6!important}
+.mx-ov[data-g="guess"] .mx-in{font-size:26px!important;font-weight:900!important;text-align:center!important;border-radius:16px!important;border:2px solid #14161b!important;background:#fffdf7!important;color:#14161b!important;padding:10px!important;max-width:160px;font-variant-numeric:tabular-nums}
+.mx-ov[data-g="guess"] .g-btn{border-radius:16px!important;font-weight:800!important}
+.mx-ov[data-g="guess"] .g-msg{color:#4b5563!important;font-size:14px!important}
+[data-theme="dark"] .mx-ov[data-g="guess"] .mx-in{background:#15171c!important;border-color:#f4f4f5!important;color:#f4f4f5!important}
+[data-theme="dark"] .mx-ov[data-g="guess"] .g-msg{color:#a1a1aa!important}

@@ -1,0 +1,6 @@
+/* Simon — glow pads */
+.mx-ov[data-g="simon"] .mx-row{gap:8px!important;justify-content:center}
+.mx-ov[data-g="simon"] .mx-row .g-btn{height:78px!important;flex:1!important;max-width:78px;border-radius:18px!important;border:0!important;font-size:0!important;box-shadow:inset 0 -6px 14px rgba(0,0,0,.45),inset 0 4px 10px rgba(255,255,255,.25),0 10px 24px -16px #000!important;transition:transform .1s,filter .1s}
+.mx-ov[data-g="simon"] .mx-row .g-btn:active{transform:scale(.94);filter:brightness(1.7)}
+.mx-ov[data-g="simon"] .g-msg{font-size:13px!important;font-weight:800!important;letter-spacing:.04em}
+.mx-ov[data-g="simon"] .g-btn:not(.mx-row .g-btn){border-radius:999px!important;font-weight:800!important}

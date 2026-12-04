@@ -1,0 +1,6 @@
+/* Checkers — wooden board */
+.mx-ov[data-g="checkers"] .g-wrap{padding:10px!important;border-radius:18px!important;background:#5b3a1e!important;box-shadow:inset 0 0 0 2px #3f2714,0 26px 50px -34px #000!important}
+.mx-ov[data-g="checkers"] .g-canvas{border-radius:8px!important;display:block;margin:0 auto;max-width:100%}
+.mx-ov[data-g="checkers"] .g-hud{font-family:ui-monospace,Menlo,monospace!important;font-weight:800!important;font-size:13px!important;color:#fde9c8!important}
+.mx-ov[data-g="checkers"] .g-btn{border-radius:999px!important;font-weight:800!important}
+[data-theme="dark"] .mx-ov[data-g="checkers"] .g-wrap{background:#3f2714!important}

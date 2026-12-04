@@ -1,0 +1,5 @@
+/* Reaction time — one big pad */
+.mx-ov[data-g="reaction"] .g-btn{height:150px!important;border-radius:24px!important;border:0!important;font-size:19px!important;font-weight:900!important;letter-spacing:.03em;box-shadow:inset 0 -8px 0 rgba(0,0,0,.22),0 20px 40px -26px rgba(0,0,0,.7)!important;transition:transform .08s,filter .12s}
+.mx-ov[data-g="reaction"] .g-btn:active{transform:scale(.985);filter:brightness(1.06)}
+.mx-ov[data-g="reaction"] .g-msg:first-of-type{font-family:ui-monospace,Menlo,monospace!important;font-size:15px!important;font-weight:800!important;letter-spacing:.08em}
+.mx-ov[data-g="reaction"] .g-msg+.g-msg{font-size:30px!important;font-weight:900!important;font-family:ui-monospace,Menlo,monospace!important}

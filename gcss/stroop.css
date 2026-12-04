@@ -1,0 +1,6 @@
+/* Stroop — lab sheet */
+.mx-ov[data-g="stroop"] .g-msg:first-of-type{font-size:52px!important;font-weight:900!important;letter-spacing:.02em;text-transform:uppercase;line-height:1.1!important;padding:10px 0 14px!important;border-bottom:4px solid currentColor!important;min-height:0!important}
+.mx-ov[data-g="stroop"] .g-board{display:flex!important;flex-wrap:wrap!important;gap:8px!important;justify-content:center!important;padding:0!important;background:transparent!important;width:100%!important;margin:14px auto 6px!important}
+.mx-ov[data-g="stroop"] .g-board .g-cell{border-radius:10px!important;border:1.5px solid #14161b!important;background:#fff!important;color:#14161b!important;font-weight:800!important;font-size:14px!important;padding:10px 16px!important;box-shadow:0 2px 0 #14161b!important}
+.mx-ov[data-g="stroop"] .g-board .g-cell:active{transform:translateY(2px);box-shadow:none!important}
+[data-theme="dark"] .mx-ov[data-g="stroop"] .g-board .g-cell{background:#15171c!important;border-color:#f4f4f5!important;color:#f4f4f5!important;box-shadow:0 2px 0 #f4f4f5!important}

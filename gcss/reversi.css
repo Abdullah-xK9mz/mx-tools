@@ -1,0 +1,6 @@
+/* Reversi — green baize board */
+.mx-ov[data-g="reversi"] .g-wrap{padding:10px!important;border-radius:20px!important;background:#0b6b3a!important;box-shadow:inset 0 0 0 2px #085c31,0 26px 50px -34px #000!important}
+.mx-ov[data-g="reversi"] .g-canvas{border-radius:12px!important;display:block;margin:0 auto;max-width:100%}
+.mx-ov[data-g="reversi"] .g-hud{font-family:ui-monospace,Menlo,monospace!important;font-weight:800!important;letter-spacing:.05em;font-size:13px!important}
+.mx-ov[data-g="reversi"] .g-btn{border-radius:999px!important;font-weight:800!important}
+[data-theme="dark"] .mx-ov[data-g="reversi"] .g-wrap{background:#064e2b!important}
