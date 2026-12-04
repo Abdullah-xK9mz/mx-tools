@@ -1,0 +1,16 @@
+/* XO — clean paper grid with oversized marks */
+.mx-ov[data-g="xo"] .g-board{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:3px!important;padding:3px!important;width:min(80vw,310px)!important;margin:10px auto 6px!important;background:#111!important;border-radius:20px!important;box-shadow:0 20px 45px -28px rgba(0,0,0,.65)}
+.mx-ov[data-g="xo"] .g-cell{width:auto!important;height:auto!important;aspect-ratio:1;font-size:0!important;background:#fff!important;border:0!important;border-radius:6px!important;position:relative;padding:0!important;line-height:1;transition:background .12s}
+.mx-ov[data-g="xo"] .g-cell:not([data-v]):hover{background:#f1f1f1!important}
+.mx-ov[data-g="xo"] .g-cell::before{font-family:ui-sans-serif,system-ui,sans-serif;font-weight:900;display:flex;align-items:center;justify-content:center;height:100%;font-size:44px}
+.mx-ov[data-g="xo"] .g-cell[data-v="x"]::before{content:"✕";color:#2563eb}
+.mx-ov[data-g="xo"] .g-cell[data-v="o"]::before{content:"◯";color:#e11d48}
+.mx-ov[data-g="xo"] .g-cell[data-v="x"],.mx-ov[data-g="xo"] .g-cell[data-v="o"]{animation:xopop .18s ease}
+@keyframes xopop{0%{transform:scale(.7);opacity:.4}100%{transform:scale(1);opacity:1}}
+.mx-ov[data-g="xo"] .g-msg{font-size:15px!important;font-weight:800!important}
+.mx-ov[data-g="xo"] .g-msg+.g-msg{font-size:12px!important;opacity:.6;font-weight:600!important}
+[data-theme="dark"] .mx-ov[data-g="xo"] .g-board{background:#f4f4f5!important}
+[data-theme="dark"] .mx-ov[data-g="xo"] .g-cell{background:#0b0b0e!important}
+[data-theme="dark"] .mx-ov[data-g="xo"] .g-cell:not([data-v]):hover{background:#17171c!important}
+[data-theme="dark"] .mx-ov[data-g="xo"] .g-cell[data-v="x"]::before{color:#60a5fa}
+[data-theme="dark"] .mx-ov[data-g="xo"] .g-cell[data-v="o"]::before{color:#fb7185}

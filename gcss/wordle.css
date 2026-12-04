@@ -1,0 +1,7 @@
+/* Wordle — dark board with green / yellow / gray feedback */
+.mx-ov[data-g="wordle"] .g-board{display:grid!important;gap:6px!important;padding:12px!important;border-radius:14px!important;background:#121213!important;margin:8px auto 4px!important}
+.mx-ov[data-g="wordle"] .g-cell{min-width:44px!important;min-height:44px!important;display:grid;place-items:center;font-weight:800!important;font-size:19px!important;border-radius:6px!important;background:#121213!important;color:#fff!important;border:2px solid #3a3a3c!important}
+.mx-ov[data-g="wordle"] .g-cell[style*="106, 170, 100"]{background:#6aaa64!important;border-color:#6aaa64!important}
+.mx-ov[data-g="wordle"] .g-cell[style*="201, 180, 88"]{background:#c9b458!important;border-color:#c9b458!important}
+.mx-ov[data-g="wordle"] .g-cell[style*="120, 124, 126"]{background:#787c7e!important;border-color:#787c7e!important}
+.mx-ov[data-g="wordle"] input{background:#121213!important;color:#fff!important;border:2px solid #3a3a3c!important;text-transform:uppercase;letter-spacing:.3em!important;font-weight:800!important}

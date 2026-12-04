@@ -1,0 +1,5 @@
+/* Breakout — arcade frame with amber phosphor glow */
+.mx-ov[data-g="breakout"] .mx-card-b{background:#08080e!important}
+.mx-ov[data-g="breakout"] .g-canvas{border-radius:12px!important;background:#08080e!important;box-shadow:0 0 0 1px #1f2937,0 24px 50px -30px #000}
+.mx-ov[data-g="breakout"] .g-hud{color:#fbbf24!important;font-family:ui-monospace,Menlo,monospace;font-size:13px!important;letter-spacing:.06em}
+.mx-ov[data-g="breakout"] .g-btn{background:#f59e0b!important;color:#111!important;border:0!important;font-weight:800!important}

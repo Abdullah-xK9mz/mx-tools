@@ -1,0 +1,7 @@
+/* Tetris — dark arcade well with neon blocks */
+.mx-ov[data-g="tetris"] .mx-card-b{background:#08080e!important}
+.mx-ov[data-g="tetris"] .g-canvas{border-radius:12px!important;background:#08080e!important;box-shadow:0 0 0 1px #1f2937,0 24px 50px -30px #000}
+.mx-ov[data-g="tetris"] .g-hud{color:#e5e7eb!important;font-family:ui-monospace,Menlo,monospace;font-size:13px!important;letter-spacing:.04em}
+.mx-ov[data-g="tetris"] .g-padbtn{background:#111827!important;color:#e5e7eb!important;border:1px solid #374151!important;border-radius:10px!important;min-height:46px!important}
+.mx-ov[data-g="tetris"] .g-padbtn:active{background:#4f46e5!important;border-color:#6366f1!important}
+.mx-ov[data-g="tetris"] .g-btn{background:#4f46e5!important;color:#fff!important;border:0!important}

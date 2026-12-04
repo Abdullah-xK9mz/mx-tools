@@ -1,0 +1,5 @@
+/* Flappy — soft sky card, chunky round play button */
+.mx-ov[data-g="flappy"] .g-canvas{border-radius:16px!important;box-shadow:0 24px 50px -30px rgba(14,116,144,.65),0 0 0 1px rgba(14,116,144,.25)}
+.mx-ov[data-g="flappy"] .g-hud{color:#0e7490!important;font-weight:800!important}
+[data-theme="dark"] .mx-ov[data-g="flappy"] .g-hud{color:#67e8f9!important}
+.mx-ov[data-g="flappy"] .g-btn{background:#facc15!important;color:#422006!important;border:0!important;font-weight:800!important;box-shadow:0 12px 26px -14px rgba(250,204,21,.9)!important}
