@@ -40,6 +40,11 @@
     else parts += '<path d="M' + (w / 2) + ' 6 l' + 16 + ' ' + 16 + ' l-' + 16 + ' ' + 16 + ' l-' + 16 + ' -16 z" fill="' + col + '" opacity=".14"/>';
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block"><rect width="' + w + '" height="' + h + '" fill="' + col + '" opacity=".07"/>' + parts + '</svg>';
   }
+  function media(id, kind, cls, icon) {
+    var dir = kind === 'game' ? 'games' : kind === 'cat' ? 'cats' : 'tools';
+    return '<span class="' + cls + '"><img src="images/' + dir + '/' + id + '.jpg" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'noimg\')"><span class="fb">' + icon + '</span></span>';
+  }
+
   function artURI(svg) { return 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")'; }
 
   function catArt(cat, col) {
@@ -80,7 +85,7 @@
     b.style.setProperty('--c', c);
     b.dataset.id = t[0];
     b.innerHTML =
-      '<span class="tool-badge" style="background:' + c + '0f"><i class="tool-art">' + toolArt(t[0], c) + '</i><span class="tb-ic">' + MXI(iconOf(t), 21) + '</span></span>' +
+      media(t[0], 'tool', 'tool-media', MXI(iconOf(t), 30)) +
       '<span class="tool-t"><b>' + t[3] + '</b><small>' + CATNAME[cat] + '</small></span>';
     var star = el('button', 'star' + (isFav(t[0]) ? ' on' : ''), isFav(t[0]) ? '★' : '☆');
     star.setAttribute('aria-label', 'مفضلة');
@@ -111,10 +116,9 @@
       var sample = TOOLS.filter(function (t) { return t[1] === key; }).slice(0, 3).map(function (t) { return t[3]; }).join(' · ');
       var b = el('button', 'cat');
       b.style.setProperty('--c', colOf(key));
-      b.innerHTML = '<i class="cat-art">' + catArt(key, colOf(key)) + '</i>' +
-        '<span class="cat-go">←</span>' +
-        '<span class="cat-ico">' + MXI(MXI.cat(key), 22) + '</span>' +
-        '<span class="cat-b"><h3>' + c[2] + '</h3><span class="cat-meta">' + n + ' أداة</span><span class="cat-sample">' + sample + '</span></span>';
+      b.innerHTML = media(key, 'cat', 'cat-media', MXI(MXI.cat(key), 44)) +
+        '<span class="cat-n">' + n + ' أداة</span>' +
+        '<span class="cat-in"><b>' + c[2] + '</b><small>' + sample + '</small></span>';
       b.onclick = function () { state.cat = key; state.q = ''; $('#q').value = ''; renderAll(); document.getElementById('all').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
       g.appendChild(b);
     });
@@ -127,9 +131,9 @@
       var t = TOOLS.filter(function (x) { return x[0] === id; })[0]; if (!t) return;
       var c = colOf(t[1]);
       var b = el('button', 'feat'); b.style.setProperty('--c', c);
-      b.innerHTML = '<i class="feat-art">' + toolArt(id, c) + '</i>' +
-        '<span class="feat-badge" style="background:' + c + '1a;border:1px solid ' + c + '30;color:' + c + '">' + MXI(iconOf(t), 21) + '</span>' +
-        '<b>' + t[3] + '</b><small>' + CATNAME[t[1]] + '</small>';
+      b.innerHTML = media(id, 'tool', 'feat-media', MXI(iconOf(t), 34)) +
+        '<span class="feat-badge">' + MXI(iconOf(t), 19) + '</span>' +
+        '<span class="feat-t"><b>' + t[3] + '</b><small>' + CATNAME[t[1]] + '</small></span>';
       b.onclick = function () { openTool(id); };
       g.appendChild(b);
     });
